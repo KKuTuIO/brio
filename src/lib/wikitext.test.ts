@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articlePath, editPath, rewriteLinks } from './wikitext';
+import { articlePath, editPath, localizeLinks, rewriteLinks } from './wikitext';
 
 describe('rewriteLinks', () => {
 	it('sends red links and section edits to our editor', () => {
@@ -19,5 +19,25 @@ describe('paths', () => {
 	it('keeps slashes, encodes the rest', () => {
 		expect(articlePath('가 나/다')).toBe('/w/%EA%B0%80_%EB%82%98/%EB%8B%A4');
 		expect(editPath('A', 3)).toBe('/edit/A?section=3');
+	});
+});
+
+describe('backend host links in previews', () => {
+	const hosts = ['app.kkutu.wiki'];
+	it('turns backend absolute and protocol-relative links into local paths', () => {
+		expect(localizeLinks('<a href="https://app.kkutu.wiki/w/%EB%8C%80%EB%AC%B8">a</a>', hosts)).toBe('<a href="/w/%EB%8C%80%EB%AC%B8">a</a>');
+		expect(localizeLinks('<a href="//app.kkutu.wiki/w/A">a</a><img src="https://app.kkutu.wiki/images/x.png">', hosts)).toBe('<a href="/w/A">a</a><img src="/images/x.png">');
+		expect(localizeLinks('<a href="https://APP.kkutu.wiki:443">a</a>', hosts)).toBe('<a href="/">a</a>');
+	});
+	it('leaves other hosts alone', () => {
+		const keep = '<a href="https://kkutu.io/oauth">a</a><a href="https://app.kkutu.wiki.evil.test/w/A">b</a>';
+		expect(localizeLinks(keep, hosts)).toBe(keep);
+	});
+	it('sends redlinks and edit/history short links to our screens', () => {
+		const out = rewriteLinks('<a href="https://app.kkutu.wiki/w/%EC%97%86%EB%8A%94?action=edit&amp;redlink=1">r</a><a href="https://app.kkutu.wiki/index.php?title=A&amp;action=edit">e</a><a href="/w/A_b?action=history">h</a><a href="/w/A?useskin=x">k</a>', hosts);
+		expect(out).toContain('href="/edit/%EC%97%86%EB%8A%94"');
+		expect(out).toContain('href="/edit/A"');
+		expect(out).toContain('href="/history/A_b"');
+		expect(out).toContain('href="/w/A?useskin=x"');
 	});
 });

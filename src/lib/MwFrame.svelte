@@ -21,12 +21,13 @@
 		cleanup?.();
 		const doc = frame?.contentDocument;
 		if (!doc || !doc.body) return;
-		if (!doc.getElementById('brio-embed-css')) {
-			const l = doc.createElement('link');
-			l.id = 'brio-embed-css';
-			l.rel = 'stylesheet';
-			l.href = '/embed.css';
-			doc.head.append(l);
+		let css = doc.getElementById('brio-embed-css') as HTMLLinkElement | null;
+		if (!css) {
+			css = doc.createElement('link');
+			css.id = 'brio-embed-css';
+			css.rel = 'stylesheet';
+			css.href = '/embed.css';
+			doc.head.append(css);
 		}
 		doc.documentElement.classList.add('brio-embed');
 		syncTheme(doc);
@@ -73,7 +74,18 @@
 		const ro = new ResizeObserver(fit);
 		ro.observe(doc.body);
 		fit();
-		loaded = true;
+		// embed.css가 적용되기 전에 보이면 레거시 스킨이 잠깐 비친다. 시트가 준비된 뒤에만 보여 준다.
+		const show = () => {
+			if (frame?.contentDocument === doc) {
+				fit();
+				loaded = true;
+			}
+		};
+		if (css.sheet) show();
+		else {
+			css.addEventListener('load', show, { once: true });
+			css.addEventListener('error', show, { once: true });
+		}
 		cleanup = () => {
 			mo.disconnect();
 			ro.disconnect();

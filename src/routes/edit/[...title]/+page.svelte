@@ -323,7 +323,7 @@
 			</div>
 			{#if tab === 'preview'}
 				<div class="absolute inset-0 overflow-auto p-5" style="background: var(--kk-surface)" aria-label="미리보기">
-					{#if previewHtml}<div class="wiki">{@html rewriteLinks(previewHtml)}</div>
+					{#if previewHtml}<div class="wiki">{@html rewriteLinks(previewHtml, page.data.mwHosts)}</div>
 					{:else}<div class="flex flex-col gap-3">{#each [90, 70, 95] as w}<div class="kk-skeleton h-4" style="width: {w}%"></div>{/each}</div>{/if}
 				</div>
 			{/if}

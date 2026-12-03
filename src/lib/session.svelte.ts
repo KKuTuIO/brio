@@ -39,6 +39,21 @@ export async function login(username: string, password: string): Promise<void> {
 	await invalidateAll();
 }
 
+// 끄투리오 통합 계정(IdP)으로 로그인한다. 위키가 알려 주는 인증 서버 주소로 이동하며, 돌아오면 /w/Special:KKuTuIOOIDCCallback이 처리한다.
+export async function loginWithKkutuio(): Promise<void> {
+	const t = await api({ action: 'query', meta: 'tokens', type: 'login' });
+	const r = await api(
+		{ action: 'clientlogin', kkutuOIDCLogin: '1', logintoken: t.query.tokens.logintoken, loginreturnurl: location.origin + location.pathname + location.search },
+		true
+	);
+	const c = r.clientlogin;
+	if (c.status === 'REDIRECT' && c.redirecttarget) {
+		location.assign(c.redirecttarget);
+		return new Promise(() => {});
+	}
+	throw new Error(c.message || '끄투리오 로그인을 시작하지 못했어요. (' + c.status + ')');
+}
+
 export async function logout() {
 	const t = await api({ action: 'query', meta: 'tokens', type: 'csrf' });
 	await api({ action: 'logout', token: t.query.tokens.csrftoken }, true);
