@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { afterNavigate, replaceState } from '$app/navigation';
 	import { login, loginWithKkutuio, ui } from './session.svelte';
 	const open = $derived(ui.loginOpen);
 	let username = $state('');
@@ -7,6 +9,22 @@
 	let idpBusy = $state(false);
 	let error = $state('');
 	let dlg: HTMLDialogElement | undefined = $state();
+
+	// 통합 계정 로그인이 실패하면 서버가 /?login_error=…로 돌려보낸다. 모달을 다시 열어 사유를 보여 준다.
+	afterNavigate(({ type }) => {
+		if (type !== 'enter') return;
+		const msg = page.url.searchParams.get('login_error');
+		if (!msg) return;
+		error = msg;
+		ui.loginOpen = true;
+		const u = new URL(page.url);
+		u.searchParams.delete('login_error');
+		setTimeout(() => {
+			try {
+				replaceState(u.pathname + u.search + u.hash, page.state);
+			} catch {}
+		}, 0);
+	});
 
 	$effect(() => {
 		if (!dlg) return;

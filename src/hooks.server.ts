@@ -8,6 +8,24 @@ const PASS = /^\/(?:api|index|load|rest|opensearch_desc)\.php$|^\/(?:images|reso
 // 끄투리오 통합 계정(IdP) 인증을 마치고 돌아오는 주소. 화면(iframe)에 그리지 않고 위키가 세션을 만든 뒤 보내는 곳으로 바로 이동시킨다.
 const IDP_CALLBACK = /^\/w\/[^/:]+:KKuTuIOOIDCCallback$/i;
 
+const IDP_FAIL = '끄투리오 로그인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
+// 위키가 실패 때 돌려주는 페이지에서 안내 문구만 뽑는다.
+function idpMessage(html: string): string {
+	const m = html.match(/id="mw-content-text"[^>]*>([\s\S]*?)(?:<div class="printfooter|<div id="catlinks|<\/main>|<footer)/);
+	const text = (m?.[1] ?? '')
+		.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&nbsp;|&#160;/g, ' ')
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&quot;/g, '"')
+		.replace(/&#0?39;/g, "'")
+		.replace(/&amp;/g, '&')
+		.replace(/\s+/g, ' ')
+		.trim();
+	return (text || IDP_FAIL).slice(0, 300);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
 	let { pathname, search } = event.url;
 	let idpCallback = false;
@@ -38,6 +56,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 		} catch {
 		}
 		const res = await mwProxy(pathname.slice(1), { method: event.request.method, headers: event.request.headers, body: event.request.body, search, clientIp });
+		if (idpCallback && (res.status < 300 || res.status >= 400)) {
+			const failed = res.status >= 400 ? IDP_FAIL : idpMessage(await res.text());
+			const h = new Headers({ location: '/?login_error=' + encodeURIComponent(failed), 'cache-control': 'no-store' });
+			for (const c of res.headers.getSetCookie()) h.append('set-cookie', c);
+			return new Response(null, { status: 302, headers: h });
+		}
 		const headers = new Headers(res.headers);
 		headers.delete('content-encoding');
 		headers.delete('content-length');
