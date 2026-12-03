@@ -4,3 +4,4 @@ allowBuilds:
   workerd: set this to true or false
 minimumReleaseAgeExclude:
   - '@kkutuio/ui@0.1.0'
+packages: ['.']
