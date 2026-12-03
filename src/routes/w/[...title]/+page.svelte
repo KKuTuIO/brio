@@ -126,7 +126,7 @@
 			.then((a) => {
 				if (!live) return;
 				sections = a ? tocOf(a.sections) : [];
-				html = a ? rewriteLinks(a.html) : '';
+				html = a ? rewriteLinks(a.html, data.mwHosts) : '';
 				deniedNow = a?.editDenied ?? null;
 			})
 			.catch(() => live && (sections = []));
@@ -249,7 +249,7 @@
 
 			{#await data.file then f}{#if f}<FileView {f} ns={data.site.ns} />{/if}{/await}
 
-			<div class="wiki mt-4" bind:this={wikiEl}>{@html rewriteLinks(a.html)}</div>
+			<div class="wiki mt-4" bind:this={wikiEl}>{@html rewriteLinks(a.html, data.mwHosts)}</div>
 			<LicenseNotice site={data.site} />
 			{#if prefs.categoryPos !== 'top' && a.categories.length}
 				<div class="mt-6 rounded border px-3 py-1.5 text-sm" style="border-color: var(--kk-line)">
