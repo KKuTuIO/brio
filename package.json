@@ -4,6 +4,8 @@
 	"private": true,
 	"license": "GPL-3.0-or-later",
 	"type": "module",
+	"packageManager": "pnpm@9.10.0",
+	"engines": { "node": ">=24 <25" },
 	"scripts": {
 		"dev": "vite dev --host",
 		"build": "vite build",
