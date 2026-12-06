@@ -22,8 +22,8 @@
 					aria-label={l.label}
 					title={l.label}
 					style:--c={l.color}
-					class="group grid size-12 place-items-center rounded-full border bg-(--kk-surface) text-xl transition hover:-translate-y-0.5 hover:border-transparent hover:bg-(--c) hover:text-white focus-visible:border-transparent focus-visible:bg-(--c) focus-visible:text-white"
-					style="border-color: var(--kk-line); color: var(--kk-muted)"
+					data-kind={l.kind}
+					class="group grid size-12 place-items-center rounded-full border border-(color:--kk-line) bg-(--kk-surface) text-xl text-(color:--kk-muted) transition hover:-translate-y-0.5 hover:border-transparent hover:bg-(--c) hover:text-white focus-visible:border-transparent focus-visible:bg-(--c) focus-visible:text-white"
 				>
 					{#if l.kind === 'fa'}
 						<i class={l.icon} aria-hidden="true"></i>
@@ -54,5 +54,11 @@
 		background-color: currentColor;
 		-webkit-mask: url('/brand/bi_white.svg') center / contain no-repeat;
 		mask: url('/brand/bi_white.svg') center / contain no-repeat;
+	}
+
+	/* GitHub의 검정은 다크 배경과 구분이 안 되어 한 단계 밝게 쓴다. */
+	:global(:root[data-theme='dark']) a[data-kind='github'] { --c: #4b5563 !important; }
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) a[data-kind='github'] { --c: #4b5563 !important; }
 	}
 </style>
