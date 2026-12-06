@@ -1,4 +1,5 @@
 import { prefs } from './prefs.svelte';
+import { headingNumbers } from './headingNumbers';
 
 export function headings(root: HTMLElement) {
 	for (const h of root.querySelectorAll<HTMLElement>('h2,h3,h4,h5,h6')) {
@@ -9,13 +10,11 @@ export function headings(root: HTMLElement) {
 		w.append(h);
 	}
 	const wraps = [...root.querySelectorAll<HTMLElement>('.mw-heading')].filter((w) => /^H[2-6]$/.test(w.querySelector('h2,h3,h4,h5,h6')?.tagName ?? ''));
-	const counters = [0, 0, 0, 0, 0, 0];
 	const levelOf = (w: HTMLElement) => Number(w.querySelector('h2,h3,h4,h5,h6')!.tagName[1]);
-	for (const w of wraps) {
+	const numbers = headingNumbers(wraps.map(levelOf));
+	for (const [i, w] of wraps.entries()) {
 		const lvl = levelOf(w);
-		counters[lvl - 2]++;
-		for (let i = lvl - 1; i < counters.length; i++) counters[i] = 0;
-		const num = counters.slice(0, lvl - 1).join('.') + '.';
+		const num = numbers[i];
 		const h = w.querySelector('h2,h3,h4,h5,h6')!;
 		if (h.querySelector('.hnum')) continue;
 		const a = document.createElement('a');

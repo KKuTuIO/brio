@@ -45,7 +45,7 @@
 			<p class="mt-6" style="color: var(--kk-muted)">이 토론을 찾을 수 없어요. <a style="color: var(--kk-blue)" href={'/discuss/' + slug(data.subject)}>토론 목록으로 돌아가기</a></p>
 		{:else}
 			<h2 class="mt-6 mb-3 text-2xl font-extrabold">{@html t.heading}</h2>
-			<div class="rounded border p-4" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)"><div class="wiki">{@html rewriteLinks(t.html)}</div></div>
+			<div class="rounded-lg border p-4" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)"><div class="wiki">{@html rewriteLinks(t.html)}</div></div>
 			<form class="mt-6 flex flex-col gap-2" onsubmit={submit}>
 				<label class="text-sm font-bold" for="reply">댓글 달기</label>
 				<textarea id="reply" class="kk-input min-h-28 p-3 text-base" bind:value={text} required></textarea>

@@ -11,6 +11,7 @@
 	import { applyPrefs, loadPrefs, prefs } from '$lib/prefs.svelte';
 	import SettingsModal from '$lib/SettingsModal.svelte';
 	import SeoHead from '$lib/SeoHead.svelte';
+	import SiteFooter from '$lib/SiteFooter.svelte';
 	import { rewriteLinks } from '$lib/wikitext';
 	import type { Seo } from '$lib/seo';
 
@@ -55,15 +56,7 @@
 		<aside class="{prefs.sidebar === 'vertical' ? 'block px-3 sm:px-0' : 'hidden lg:block'} {prefs.sidebar === 'left' ? 'lg:order-first' : ''}"><div><Sidebar recent={data.recent} /></div></aside>
 	{/if}
 </div>
-<footer class="mt-6 border-t" style="background: var(--kk-surface); border-color: var(--kk-line)">
-	<div class="mx-auto {ui.wide ? '' : 'max-w-[1400px]'} px-4 py-5 pr-16 text-sm sm:px-5 sm:pr-16">
-		<div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-			<span class="font-bold">{data.site.sitename}</span>
-			{#each data.site.footer as f (f.href)}<a class="hover:underline" style="color: var(--kk-blue)" href={f.href} target={f.external ? '_blank' : undefined} rel={f.external ? 'noopener' : undefined}>{f.label}</a>{/each}
-			{#if data.site.poweredBy}<a class="ml-auto" href={data.site.poweredBy.href} target="_blank" rel="noopener"><img class="h-[31px] w-[88px]" src={data.site.poweredBy.src} alt={data.site.poweredBy.alt} loading="lazy" /></a>{/if}
-		</div>
-	</div>
-</footer>
+<SiteFooter site={data.site} wide={ui.wide} />
 
 {#if tocOpen && prefs.tocButton === 'popup' && ui.toc.length}
 	<nav class="kk-card fixed bottom-24 z-30 max-h-[min(60dvh,calc(100dvh-8rem))] w-[min(21rem,calc(100vw-4.5rem))] overflow-auto p-5 shadow-xl" aria-label="목차 팝업" use:outsideToc style="right: {ui.wide ? '3.9rem' : 'max(3.9rem, calc(50vw - 704px))'}">
@@ -76,14 +69,14 @@
 	</nav>
 {/if}
 
-<div class="fab" style="--fab-left: {ui.wide ? 'calc(100% - 3.25rem)' : 'min(calc(50% + 700px + 0.75rem), calc(100% - 3.25rem))'}">
+<div class="page-fab" style="--fab-left: {ui.wide ? 'calc(100% - 3.25rem)' : 'min(calc(50% + 700px + 0.75rem), calc(100% - 3.25rem))'}">
 	{#if ui.toc.length && prefs.tocButton !== 'disabled'}
 		{#if prefs.tocButton === 'popup'}
-			<button type="button" data-toc-button aria-label="목차" aria-expanded={tocOpen} onclick={() => (tocOpen = !tocOpen)}><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span class="fab-tip">목차</span></button>
+			<button type="button" data-toc-button aria-label="목차" aria-expanded={tocOpen} onclick={() => (tocOpen = !tocOpen)}><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span class="page-fab-tip">목차</span></button>
 		{:else}
-			<a href="#toc" aria-label="목차"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span class="fab-tip">목차</span></a>
+			<a href="#toc" aria-label="목차"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span class="page-fab-tip">목차</span></a>
 		{/if}
 	{/if}
-	<button type="button" onclick={up} aria-label="맨 위로"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span><span class="fab-tip">맨 위로</span></button>
-	<button type="button" onclick={down} aria-label="맨 아래로"><span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span><span class="fab-tip">맨 아래로</span></button>
+	<button type="button" onclick={up} aria-label="맨 위로"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span><span class="page-fab-tip">맨 위로</span></button>
+	<button type="button" onclick={down} aria-label="맨 아래로"><span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span><span class="page-fab-tip">맨 아래로</span></button>
 </div>

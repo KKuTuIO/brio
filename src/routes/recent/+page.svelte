@@ -41,9 +41,9 @@
 							</td>
 							<td class="px-3 py-2.5 whitespace-nowrap">
 								<span class="inline-flex gap-1 text-xs">
-									<a class="rounded border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href={'/history/' + slug(c.title)}>역사</a>
-									{#if c.old_revid && c.revid}<a class="rounded border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href="/diff/{slug(c.title)}?from={c.old_revid}&to={c.revid}">비교</a>{:else}<span class="rounded border px-1.5 py-0.5 opacity-40" style="border-color: var(--kk-line-strong)">비교</span>{/if}
-									{#if splitTitle(c.title, ns).id >= 0}<a class="rounded border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href={articlePath(talkOf(c.title, ns) ?? c.title)}>토론</a>{/if}
+									<a class="rounded-lg border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href={'/history/' + slug(c.title)}>역사</a>
+									{#if c.old_revid && c.revid}<a class="rounded-lg border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href="/diff/{slug(c.title)}?from={c.old_revid}&to={c.revid}">비교</a>{:else}<span class="rounded-lg border px-1.5 py-0.5 opacity-40" style="border-color: var(--kk-line-strong)">비교</span>{/if}
+									{#if splitTitle(c.title, ns).id >= 0}<a class="rounded-lg border px-1.5 py-0.5" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)" href={articlePath(talkOf(c.title, ns) ?? c.title)}>토론</a>{/if}
 								</span>
 							</td>
 							<td class="px-3 py-2.5 font-bold">{#if c.anon}<span style="color: var(--kk-blue)">{c.user}</span>{:else}<a style="color: var(--kk-blue)" href={articlePath(userPage(c.user, ns))}>{c.user}</a>{/if}</td>

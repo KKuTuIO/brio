@@ -53,7 +53,7 @@
 	<div class="p-6">
 		<div class="flex items-start justify-between">
 			<h2 id="settings-title" class="text-2xl font-extrabold">설정</h2>
-			<button type="button" class="grid h-8 w-8 place-items-center rounded hover:bg-(--kk-accent-soft)" aria-label="닫기" onclick={() => (ui.settingsOpen = false)}><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+			<button type="button" class="grid h-8 w-8 place-items-center rounded-lg hover:bg-(--kk-accent-soft)" aria-label="닫기" onclick={() => (ui.settingsOpen = false)}><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 		</div>
 		<div class="seg mt-4 w-full" role="tablist">
 			{#each tabs as t (t.id)}<button type="button" role="tab" aria-selected={tab === t.id} aria-current={tab === t.id ? 'page' : undefined} onclick={() => (tab = t.id)}>{t.label}</button>{/each}

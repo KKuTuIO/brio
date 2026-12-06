@@ -6,7 +6,7 @@
 	const pad = (n: number) => String(n).padStart(2, '0');
 	const fmt = (iso: string) => { const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 	const slug = (t: string) => t.replace(/ /g, '_');
-	const tag = 'rounded px-1.5 py-0.5 text-xs font-bold';
+	const tag = 'rounded-lg px-1.5 py-0.5 text-xs font-bold';
 </script>
 
 <svelte:head><title>{data.title} (표제어 역사) - {data.site.sitename}</title></svelte:head>

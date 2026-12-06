@@ -75,7 +75,7 @@
 </script>
 
 <div class="relative" use:outside>
-	<button class="relative grid h-10 w-9 place-items-center rounded-md hover:bg-white/15 sm:w-10" aria-label={unread ? `알림 ${unread}개` : '알림'} aria-expanded={open} onclick={() => (open = !open)}>
+	<button class="relative grid h-10 w-9 place-items-center nav-item rounded-xl sm:w-10" aria-label={unread ? `알림 ${unread}개` : '알림'} aria-expanded={open} onclick={() => (open = !open)}>
 		<span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1" aria-hidden="true">notifications</span>
 		{#if unread > 0}<span class="absolute top-0.5 right-0.5 grid min-w-[1.1rem] place-items-center rounded-full bg-red-500 px-1 text-[0.65rem] leading-[1.1rem] font-extrabold text-white" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>{/if}
 	</button>

@@ -27,14 +27,27 @@ export type Site = {
 
 const FALLBACK: Site = { server: null, sitename: 'Wiki', mainpage: 'Main Page', favicon: null, license: null, ns: {}, specialNames: ['special'], navbar: [], footer: [], disclaimer: [], generator: '', licenseNotice: null, licenseIcon: null, poweredBy: null, rcNamespaces: '0' };
 
-export async function loadSite(): Promise<Site> {
+// 동시에 여러 곳(레이아웃, 페이지, 특수문서 판별)이 사이트 정보를 부르므로 한 번만 만들어 나눠 쓴다.
+let pending: Promise<Site> | null = null;
+export function loadSite(): Promise<Site> {
+	return (pending ??= buildSite().finally(() => (pending = null)));
+}
+
+// 위키 응답 시간이 길어서(호출당 0.5초 안팎) 서로 기다릴 필요 없는 요청은 앞 단계가 끝나는 즉시 나란히 보낸다.
+// 푸터 스크랩은 siteinfo만, 면책 문서는 allmessages만 있으면 시작할 수 있다.
+async function buildSite(): Promise<Site> {
 	try {
-		const [info, nav, msgs] = await Promise.all([
-			mwRead({ action: 'query', meta: 'siteinfo', siprop: 'general|namespaces|namespacealiases|rightsinfo' }, { tag: '__site' }),
-			mwRead({ action: 'query', prop: 'revisions', titles: env.NAVBAR_PAGE || 'MediaWiki:Navbar', rvprop: 'content', rvslots: 'main' }, { tag: '__site' }).catch(() => null),
-			mwRead({ action: 'query', meta: 'allmessages', ammessages: 'privacy|privacypage|aboutsite|aboutpage|disclaimers|disclaimerpage', amenableparser: '1' }, { tag: '__site' }).catch(() => null)
-		]);
-		const scraped = await mwHtml(`/index.php?title=${encodeURIComponent(info.query.general.mainpage)}&useskin=vector-2022`).then(scrapeFooter).catch((): FooterScrape | null => null);
+		const infoP = mwRead({ action: 'query', meta: 'siteinfo', siprop: 'general|namespaces|namespacealiases|rightsinfo' }, { tag: '__site' });
+		const navP = mwRead({ action: 'query', prop: 'revisions', titles: env.NAVBAR_PAGE || 'MediaWiki:Navbar', rvprop: 'content', rvslots: 'main' }, { tag: '__site' }).catch(() => null);
+		const msgsP = mwRead({ action: 'query', meta: 'allmessages', ammessages: 'privacy|privacypage|aboutsite|aboutpage|disclaimers|disclaimerpage', amenableparser: '1' }, { tag: '__site' }).catch(() => null);
+		const scrapedP = infoP.then((info) => mwHtml(`/index.php?title=${encodeURIComponent(info.query.general.mainpage)}&useskin=vector-2022`)).then(scrapeFooter).catch((): FooterScrape | null => null);
+		const disclaimerP = msgsP
+			.then((msgs) => {
+				const target = msgs?.query?.allmessages?.find((x: any) => x.name === 'disclaimerpage')?.content?.trim();
+				return target && target !== '-' && !/^(https?:)?\/\//.test(target) ? disclaimerText(target) : [];
+			})
+			.catch((): string[] => []);
+		const [info, nav, msgs, scraped, disclaimer] = await Promise.all([infoP, navP, msgsP, scrapedP, disclaimerP]);
 		const m: Record<string, string> = {};
 		for (const x of msgs?.query?.allmessages ?? []) if (x.content) m[x.name] = String(x.content).trim();
 		const footer: FooterLink[] = [];
@@ -49,8 +62,6 @@ export async function loadSite(): Promise<Site> {
 			footer.length = 0;
 			for (const pl of scraped.places) footer.push({ label: pl.label, href: pl.href, external: /^(https?:)?\/\//.test(pl.href) });
 		}
-		const disclaimerTarget = m['disclaimerpage'];
-		const disclaimer = disclaimerTarget && disclaimerTarget !== '-' && !/^(https?:)?\/\//.test(disclaimerTarget) ? await disclaimerText(disclaimerTarget) : [];
 		const q = info.query;
 		const ns: Namespaces = {};
 		for (const [k, v] of Object.entries<any>(q.namespaces)) ns[k] = { id: v.id, name: v.name, canonical: v.canonical };

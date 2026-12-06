@@ -46,6 +46,19 @@ html[data-no-ext-icon] .wiki a.external::before, html[data-no-ext-icon] .fn-pop 
 .wiki .thumb.tnone, .wiki .thumb.tcenter { margin-inline: auto; }
 .wiki .thumbinner { border: 1.5px solid var(--kk-line); background: var(--kk-surface-2); border-radius: var(--kk-r-md); padding: 0.4rem; font-size: 0.85rem; max-width: 100%; }
 .wiki .thumbcaption { padding-top: 0.3rem; color: var(--kk-muted); }
+/* 미디어위키 1.47의 기본 렌더러(Parsoid)가 내는 이미지. 레거시의 .thumb/.thumbinner에 해당한다. */
+.wiki figure[typeof~='mw:File'], .wiki figure[typeof~='mw:File/Thumb'], .wiki figure[typeof~='mw:File/Frame'], .wiki figure[typeof~='mw:File/Frameless'] { margin: 0.8em 0; }
+.wiki figure > a { display: block; }
+.wiki figure img { display: block; max-width: 100%; height: auto; }
+.wiki figure > figcaption:empty { display: none; }
+.wiki figure.mw-halign-center { display: table; margin-inline: auto; clear: none; }
+.wiki figure.mw-halign-right { float: right; clear: right; margin: 0.4em 0 0.8em 1.2em; }
+.wiki figure.mw-halign-left { float: left; clear: left; margin: 0.4em 1.2em 0.8em 0; }
+.wiki figure.mw-halign-none { float: none; margin-inline: 0; }
+/* 썸네일·프레임은 상자 모양. 정렬을 따로 주지 않으면 오른쪽에 띄운다. */
+.wiki figure[typeof~='mw:File/Thumb'], .wiki figure[typeof~='mw:File/Frame'] { border: 1.5px solid var(--kk-line); background: var(--kk-surface-2); border-radius: var(--kk-r-md); padding: 0.4rem; font-size: 0.85rem; max-width: 100%; }
+.wiki figure[typeof~='mw:File/Thumb']:not([class*='mw-halign']), .wiki figure[typeof~='mw:File/Frame']:not([class*='mw-halign']) { float: right; clear: right; margin: 0.4em 0 0.8em 1.2em; }
+.wiki figure[typeof~='mw:File/Thumb'] > figcaption, .wiki figure[typeof~='mw:File/Frame'] > figcaption { padding-top: 0.3rem; color: var(--kk-muted); }
 .wiki sup.reference { font-size: 0.75em; }
 .wiki .references { font-size: 0.875rem; color: var(--kk-muted); }
 .wiki .mw-references-wrap { margin-top: 1em; }
@@ -54,6 +67,7 @@ html[data-no-ext-icon] .wiki a.external::before, html[data-no-ext-icon] .fn-pop 
 .wiki::after { content: ''; display: block; clear: both; }
 @media (max-width: 640px) {
 	.wiki .thumb.tright, .wiki .thumb.tleft, .wiki .floatright, .wiki .floatleft { float: none; margin-inline: auto; }
+	.wiki figure.mw-halign-right, .wiki figure.mw-halign-left, .wiki figure[typeof~='mw:File/Thumb']:not([class*='mw-halign']), .wiki figure[typeof~='mw:File/Frame']:not([class*='mw-halign']) { float: none; display: table; margin-inline: auto; }
 }
 
 .wiki .mw-heading { display: flex; align-items: baseline; gap: 0.25rem; border-bottom: 1px solid var(--kk-line-strong); margin: 1.4em 0 0.7em; }

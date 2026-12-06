@@ -175,8 +175,8 @@
 						<button type="button" class="grid h-9 w-9 place-items-center rounded-md border" style="border-color: var(--kk-line-strong)" aria-expanded={moreOpen} aria-label="더 보기" onclick={() => (moreOpen = !moreOpen)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">more_vert</span></button>
 						{#if moreOpen}
 							<div class="kk-card absolute top-11 right-0 z-30 flex w-48 flex-col p-1 text-sm font-bold shadow-lg" role="menu">
-								<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(data.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
-								<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
+								<a role="menuitem" class="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(data.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
+								<a role="menuitem" class="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
 							</div>
 						{/if}
 					</div>
@@ -210,26 +210,26 @@
 					<button type="button" class="grid h-9 w-9 place-items-center rounded-md border" style="border-color: var(--kk-line-strong)" aria-expanded={moreOpen} aria-label="더 보기" onclick={() => (moreOpen = !moreOpen)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">more_vert</span></button>
 					{#if moreOpen}
 						<div class="kk-card absolute top-11 right-0 z-30 flex w-48 flex-col p-1 text-sm font-bold shadow-lg" role="menu">
-							<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(a.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
-							<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${a.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
+							<a role="menuitem" class="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(a.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
+							<a role="menuitem" class="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${a.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
 						</div>
 					{/if}
 				</div>
 			</div>
 			{#if data.rev}
-				<div class="mt-5 rounded border px-4 py-3 text-sm" style="background: var(--kk-warn-soft); border-color: var(--kk-warn); color: var(--kk-warn)" role="note">
+				<div class="mt-5 rounded-xl border px-4 py-3 text-sm" style="background: var(--kk-warn-soft); border-color: var(--kk-warn); color: var(--kk-warn)" role="note">
 					r{data.rev} 판이에요 (예전 판). <a class="font-bold underline" href={articlePath(a.title)}>최신 판 보기</a>
 				</div>
 			{/if}
 			{#if data.from}
-				<div class="mt-5 rounded border px-4 py-3 text-sm" style="background: color-mix(in srgb, var(--kk-blue) 18%, var(--kk-surface)); border-color: color-mix(in srgb, var(--kk-blue) 50%, var(--kk-surface))" role="note">
+				<div class="mt-5 rounded-xl border px-4 py-3 text-sm" style="background: color-mix(in srgb, var(--kk-blue) 18%, var(--kk-surface)); border-color: color-mix(in srgb, var(--kk-blue) 50%, var(--kk-surface))" role="note">
 					<a class="font-bold" style="color: var(--kk-blue)" href="{articlePath(data.from)}?redirect=no">{data.from}</a>에서 넘어옴
 				</div>
 			{/if}
 
 			{#if prefs.categoryPos !== 'bottom'}
 			{#if a.categories.length}
-				<div class="mt-5 rounded border px-3 py-1.5 text-sm" style="border-color: var(--kk-line)">
+				<div class="mt-5 rounded-xl border px-3 py-1.5 text-sm" style="border-color: var(--kk-line)">
 					<span>분류:</span>
 					{#each a.categories as c, i}{#if i}<span class="mx-1.5" style="color: var(--kk-muted)">|</span>{/if}<a style="color: var(--kk-blue)" href={articlePath(categoryPage(c.replace(/_/g, ' '), ns))}>{c.replace(/_/g, ' ')}</a>{/each}
 				</div>
@@ -252,7 +252,7 @@
 			<div class="wiki mt-4" bind:this={wikiEl}>{@html rewriteLinks(a.html, data.mwHosts)}</div>
 			<LicenseNotice site={data.site} />
 			{#if prefs.categoryPos !== 'top' && a.categories.length}
-				<div class="mt-6 rounded border px-3 py-1.5 text-sm" style="border-color: var(--kk-line)">
+				<div class="mt-6 rounded-xl border px-3 py-1.5 text-sm" style="border-color: var(--kk-line)">
 					<span>분류:</span>
 					{#each a.categories as c, i}{#if i}<span class="mx-1.5" style="color: var(--kk-muted)">|</span>{/if}<a style="color: var(--kk-blue)" href={articlePath(categoryPage(c.replace(/_/g, ' '), ns))}>{c.replace(/_/g, ' ')}</a>{/each}
 				</div>
@@ -271,7 +271,7 @@
 <dialog bind:this={denyDlg} onclose={() => (denyMsg = null)} onclick={(e) => e.target === denyDlg && (denyMsg = null)} class="kk-card m-auto w-[min(94vw,34rem)] overflow-hidden p-0 backdrop:bg-black/50" style="color: var(--kk-text)" aria-labelledby="deny-title">
 	<div class="flex items-center justify-between border-b px-5 py-3" style="background: var(--kk-surface-2); border-color: var(--kk-line)">
 		<h2 id="deny-title" class="flex items-center gap-2 text-lg font-extrabold"><span class="material-symbols-outlined" aria-hidden="true">edit_square</span>편집</h2>
-		<button type="button" class="grid h-8 w-8 place-items-center rounded hover:bg-(--kk-accent-soft)" aria-label="닫기" onclick={() => (denyMsg = null)}><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+		<button type="button" class="grid h-8 w-8 place-items-center rounded-lg hover:bg-(--kk-accent-soft)" aria-label="닫기" onclick={() => (denyMsg = null)}><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 	</div>
 	<div class="min-h-28 px-5 py-5 leading-7">
 		<p>{denyMsg}</p>

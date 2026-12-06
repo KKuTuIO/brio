@@ -10,7 +10,7 @@
 	const enc = encodeURIComponent;
 	const what = { move: '문서 이동', delete: '문서 삭제', restore: '문서 복구', protect: '문서 보호 설정 변경', other: '문서 작업', create: '새 문서' } as const;
 	const icon = { move: 'drive_file_move', delete: 'delete', restore: 'restore_from_trash', protect: 'policy', other: 'history', create: 'add' } as const;
-	const btn = 'rounded border px-2 py-0.5 text-xs';
+	const btn = 'rounded-lg border px-2 py-0.5 text-xs';
 </script>
 
 <svelte:head><title>{data.title} (문서 활동) - {data.site.sitename}</title></svelte:head>
@@ -24,7 +24,7 @@
 		<ol class="relative mt-6 flex flex-col gap-6">
 			{#each act.items as it, i (it.ts + i)}
 				<li class="relative flex gap-3 {i < act.items.length - 1 ? 'before:absolute before:top-10 before:bottom-[-1.5rem] before:left-[1.05rem] before:w-px before:bg-(--kk-line-strong)' : ''}">
-					<span class="grid size-[2.15rem] shrink-0 place-items-center rounded border" style="border-color: var(--kk-line-strong); background: var(--kk-surface)"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">{it.kind === 'edit' ? 'edit_note' : icon[it.event.kind]}</span></span>
+					<span class="grid size-[2.15rem] shrink-0 place-items-center rounded-lg border" style="border-color: var(--kk-line-strong); background: var(--kk-surface)"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">{it.kind === 'edit' ? 'edit_note' : icon[it.event.kind]}</span></span>
 					<div class="min-w-0">
 						{#if it.kind === 'edit'}
 							{@const r = it.rev}

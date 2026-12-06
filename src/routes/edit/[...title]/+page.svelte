@@ -194,6 +194,8 @@
 			);
 			if (r.edit?.result !== 'Success') throw Object.assign(new Error('저장하지 못했어요. (' + (r.edit?.result ?? '?') + ')'), { code: r.edit?.code });
 			dirty = false;
+			// 저장 직후 90초는 서버와 엣지 캐시를 건너뛰어, 방금 쓴 글이 바로 보이게 한다.
+			document.cookie = 'brio_fresh=1; path=/; max-age=90; samesite=lax';
 			await fetch('/_/purge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title }) });
 			await goto(articlePath(r.edit.title ?? title), { invalidateAll: true });
 		} catch (e) {
@@ -289,26 +291,26 @@
 		{#if loadError}<div role="alert" class="alert mt-4 font-bold" style="background: var(--kk-danger-soft); color: var(--kk-danger)">{loadError}</div>{/if}
 	{/if}
 
-	<div class="mt-4 flex min-h-0 flex-col overflow-hidden rounded border {full ? 'flex-1' : ''}" style="border-color: var(--kk-line-strong)">
+	<div class="mt-4 flex min-h-0 flex-col overflow-hidden rounded-xl border {full ? 'flex-1' : ''}" style="border-color: var(--kk-line-strong)">
 		<div class="flex items-center gap-1 border-b px-1.5 py-1" style="border-color: var(--kk-line); background: var(--kk-surface-2)" role="group" aria-label="편집 방식">
-			<button type="button" aria-pressed={tab === 'edit'} class="inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft) {tab === 'edit' ? 'bg-(--kk-accent-soft)' : ''}" onclick={() => (tab = 'edit')}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">edit_note</span>편집기</button>
+			<button type="button" aria-pressed={tab === 'edit'} class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft) {tab === 'edit' ? 'bg-(--kk-accent-soft)' : ''}" onclick={() => (tab = 'edit')}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">edit_note</span>편집기</button>
 			<span class="h-5 w-px" style="background: var(--kk-line-strong)"></span>
-			<button type="button" aria-pressed={tab === 'preview'} class="inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft) {tab === 'preview' ? 'bg-(--kk-accent-soft)' : ''}" onclick={togglePreview}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">visibility</span>미리보기</button>
-			<button type="button" class="ml-auto grid h-8 w-8 place-items-center rounded hover:bg-(--kk-accent-soft)" onclick={() => (full = !full)} aria-label={full ? '전체 화면 닫기' : '전체 화면'} aria-pressed={full}>
+			<button type="button" aria-pressed={tab === 'preview'} class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft) {tab === 'preview' ? 'bg-(--kk-accent-soft)' : ''}" onclick={togglePreview}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">visibility</span>미리보기</button>
+			<button type="button" class="ml-auto grid h-8 w-8 place-items-center rounded-lg hover:bg-(--kk-accent-soft)" onclick={() => (full = !full)} aria-label={full ? '전체 화면 닫기' : '전체 화면'} aria-pressed={full}>
 				<span class="material-symbols-outlined" style="font-size: 19px" aria-hidden="true">{full ? 'close_fullscreen' : 'fullscreen'}</span>
 			</button>
 		</div>
 		{#if tab === 'edit'}
 			<div class="flex flex-wrap items-center gap-0.5 border-b px-1.5 py-1" style="border-color: var(--kk-line)" role="toolbar" aria-label="서식">
 				{#each tools as t}
-					<button type="button" title={t.label} aria-label={t.label} class="grid h-8 w-8 place-items-center rounded hover:bg-(--kk-accent-soft) disabled:opacity-40" disabled={loading || !editor || !!denied} onclick={t.run}>
+					<button type="button" title={t.label} aria-label={t.label} class="grid h-8 w-8 place-items-center rounded-lg hover:bg-(--kk-accent-soft) disabled:opacity-40" disabled={loading || !editor || !!denied} onclick={t.run}>
 						<span class="material-symbols-outlined" style="font-size: 19px" aria-hidden="true">{t.icon}</span>
 					</button>
 				{/each}
 			</div>
 		{:else}
 			<div class="flex items-center justify-end border-b px-1.5 py-1" style="border-color: var(--kk-line)">
-				<button type="button" class="inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft)" onclick={refreshPreview}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">refresh</span>새로고침</button>
+				<button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-bold hover:bg-(--kk-accent-soft)" onclick={refreshPreview}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">refresh</span>새로고침</button>
 			</div>
 		{/if}
 

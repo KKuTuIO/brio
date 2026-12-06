@@ -5,6 +5,7 @@
 	import { articlePath } from './wikitext';
 	import { userPage } from './ns';
 	import { identiconUrl } from './identicon';
+	import { page } from '$app/state';
 	let avatarFailed = $state(false);
 	const avatarSrc = $derived(!session.avatar || avatarFailed ? identiconUrl(session.name) : session.avatar);
 	import type { NavItem } from './navbar';
@@ -20,22 +21,34 @@
 		document.addEventListener('pointerdown', on);
 		return { destroy: () => document.removeEventListener('pointerdown', on) };
 	}
-	const item = 'flex items-center gap-3 rounded px-3 py-2 hover:bg-(--kk-accent-soft)';
+	const item = 'flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)';
+	// KKuTu-Web 헤더와 같은 팔레트. 현재 문서의 메뉴에는 이 색이 깔린다.
+	const palette = ['#B0D2F3', '#D9FF82', '#FFC67F', '#BBBBBB'];
+	const decodeHref = (href: string) => {
+		try {
+			return decodeURIComponent(href.split('?')[0]);
+		} catch {
+			return href;
+		}
+	};
+	const cur = $derived(decodeHref(page.url.pathname));
 </script>
 
-<header class="relative z-40 text-white" style="background: var(--nm-bar)">
-	<div class="mx-auto flex h-14 {ui.wide ? '' : 'max-w-[1400px]'} items-center gap-0.5 px-2 sm:gap-1 sm:px-5">
+<header class="relative z-40 border-b" style="background: var(--kk-surface); border-color: var(--kk-line); color: var(--kk-text)">
+	<div class="mx-auto flex h-16 {ui.wide ? '' : 'max-w-[1400px]'} items-center gap-0.5 px-2 sm:gap-1 sm:px-5">
 		<a href="/" class="mr-1 flex shrink-0 items-center gap-2 sm:mr-2" aria-label="{sitename} 홈">
-			<img class="h-7 sm:hidden" src="/brand/bi_white.svg" alt="" />
-			<img class="hidden h-7 sm:block" src="/brand/bi_vertical_white.png" alt="" />
+			<!-- 심볼만 쓰고, 사이트 이름은 글자로 둔다. 다크 모드에서는 흰색 심볼. -->
+			<img class="logo-light h-8" src="/brand/bi_main.svg" alt="" />
+			<img class="logo-dark h-8" src="/brand/bi_white.svg" alt="" />
+			<span class="hidden text-lg font-extrabold sm:inline">{sitename}</span>
 		</a>
 		<nav class="flex items-center" aria-label="위키">
-			<a href="/recent" class="inline-flex h-10 items-center gap-1.5 rounded-md px-1.5 font-bold hover:bg-white/15 sm:px-2.5" aria-label="최근 변경"><span class="material-symbols-outlined" aria-hidden="true">history</span><span class="hidden lg:inline">최근 변경</span></a>
-			<a href="/recent?talk=1" class="inline-flex h-10 items-center gap-1.5 rounded-md px-1.5 font-bold hover:bg-white/15 sm:px-2.5" aria-label="최근 토론"><span class="material-symbols-outlined" aria-hidden="true">forum</span><span class="hidden lg:inline">최근 토론</span></a>
+			<a href="/recent" style:--c="#B0D2F3" aria-current={cur === '/recent' ? 'page' : undefined} class="nav-item inline-flex h-10 items-center gap-1.5 rounded-xl px-1.5 font-bold sm:px-2.5" aria-label="최근 변경"><span class="material-symbols-outlined" aria-hidden="true">history</span><span class="hidden lg:inline">최근 변경</span></a>
+			<a href="/random" class="nav-item inline-flex h-10 items-center gap-1.5 rounded-xl px-1.5 font-bold sm:px-2.5" aria-label="임의 문서로" title="임의 문서로"><span class="material-symbols-outlined" aria-hidden="true">shuffle</span><span class="hidden lg:inline">임의 문서로</span></a>
 			{#each navbar as g, gi (gi)}
 				<div class="relative" use:outside={() => openGroup === gi && (openGroup = null)}>
 					{#if g.children.length}
-						<button class="inline-flex h-10 items-center rounded-md px-1.5 font-bold hover:bg-white/15 sm:gap-1 sm:px-2.5" aria-expanded={openGroup === gi} onclick={() => (openGroup = openGroup === gi ? null : gi)} aria-label={g.display}>
+						<button style:--c={palette[(gi + 2) % palette.length]} class="nav-item inline-flex h-10 items-center rounded-xl px-1.5 font-bold sm:gap-1 sm:px-2.5" aria-expanded={openGroup === gi} onclick={() => (openGroup = openGroup === gi ? null : gi)} aria-label={g.display}>
 							{#if g.iconFa}<i class={g.iconFa} aria-hidden="true"></i>{:else}<span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span>{/if}<span class="hidden xl:inline">{g.display}</span><span class="material-symbols-outlined hidden sm:inline" style="font-size:18px" aria-hidden="true">arrow_drop_down</span>
 						</button>
 						{#if openGroup === gi}
@@ -48,21 +61,20 @@
 							</div>
 						{/if}
 					{:else if g.href}
-						<a href={g.href} class="inline-flex h-10 items-center gap-1.5 rounded-md px-1.5 font-bold hover:bg-white/15 sm:px-2.5" data-sveltekit-reload={g.external || g.reload ? '' : undefined} aria-label={g.display}>{#if g.iconFa}<i class={g.iconFa} aria-hidden="true"></i>{:else}<span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span>{/if}<span class="hidden xl:inline">{g.display}</span></a>
+						<a href={g.href} style:--c={palette[(gi + 2) % palette.length]} aria-current={g.href && !g.external && cur === decodeHref(g.href) ? 'page' : undefined} class="nav-item inline-flex h-10 items-center gap-1.5 rounded-xl px-1.5 font-bold sm:px-2.5" data-sveltekit-reload={g.external || g.reload ? '' : undefined} aria-label={g.display}>{#if g.iconFa}<i class={g.iconFa} aria-hidden="true"></i>{:else}<span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span>{/if}<span class="hidden xl:inline">{g.display}</span></a>
 					{/if}
 				</div>
 			{/each}
 		</nav>
 
 		<div class="ml-auto flex min-w-0 items-center gap-1.5">
-			<a href="/random" class="hidden h-9 w-9 shrink-0 place-items-center rounded-md hover:brightness-95 sm:grid" style="background: var(--nm-field); color: var(--kk-accent-strong)" aria-label="무작위 문서 열기" title="무작위 문서 열기"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">shuffle</span></a>
 			<SearchBox variant="desktop" />
 			<NotificationBell {specialNames} />
 			<div class="relative" use:outside={() => (userMenu = false)}>
 				{#if !session.loaded}
-					<div class="h-9 w-9 animate-pulse rounded-full bg-white/25"></div>
+					<div class="h-9 w-9 animate-pulse rounded-full bg-(--kk-surface-2)"></div>
 				{:else}
-					<button class="grid h-10 w-9 place-items-center rounded-md hover:bg-white/15 sm:w-10" aria-expanded={userMenu} aria-label={session.anon ? '사용자 메뉴' : session.name + ' 메뉴'} onclick={() => { userMenu = !userMenu; dark = isDark(); }}>
+					<button class="nav-item grid h-10 w-9 place-items-center rounded-xl sm:w-10" aria-expanded={userMenu} aria-label={session.anon ? '사용자 메뉴' : session.name + ' 메뉴'} onclick={() => { userMenu = !userMenu; dark = isDark(); }}>
 						{#if session.anon}<span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1" aria-hidden="true">person</span>{:else}<img class="size-9 rounded-md" src={avatarSrc} data-gravatar={session.avatar} onerror={() => (avatarFailed = true)} alt="" />{/if}
 					</button>
 					{#if userMenu}
@@ -100,3 +112,14 @@
 	
 	<SearchBox variant="mobile" />
 </header>
+
+<style>
+	/* 로고는 라이트용과 다크용을 둘 다 두고 색 구성에 맞는 쪽만 보인다. */
+	.logo-dark { display: none; }
+	:global(:root[data-theme='dark']) .logo-light { display: none; }
+	:global(:root[data-theme='dark']) .logo-dark { display: inline; }
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .logo-light { display: none; }
+		:global(:root:not([data-theme='light'])) .logo-dark { display: inline; }
+	}
+</style>
