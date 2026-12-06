@@ -93,7 +93,22 @@
 			doc.removeEventListener('submit', onSubmit, true);
 		};
 	}
-	onMount(() => () => cleanup?.());
+	onMount(() => {
+		// 화면 안에서 외부(IdP 등)로 가야 할 때 서버가 보내는 신호. 우리 iframe에서 온 https 주소만 따른다.
+		const onMessage = (e: MessageEvent) => {
+			if (e.source !== frame?.contentWindow || e.origin !== location.origin) return;
+			const to = (e.data as { brioNavigate?: unknown } | null)?.brioNavigate;
+			if (typeof to !== 'string') return;
+			try {
+				if (new URL(to).protocol === 'https:') location.assign(to);
+			} catch {}
+		};
+		window.addEventListener('message', onMessage);
+		return () => {
+			window.removeEventListener('message', onMessage);
+			cleanup?.();
+		};
+	});
 	$effect(() => {
 		void src;
 		loaded = false;

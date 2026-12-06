@@ -42,7 +42,7 @@
 		<div class="mt-6 flex flex-col gap-2" role="status" aria-label="불러오는 중">{#each [50, 90, 70, 80] as w}<div class="kk-skeleton h-5" style="width: {w}%"></div>{/each}</div>
 	{:then t}
 		{#if !t}
-			<p class="mt-6" style="color: var(--kk-muted)">이 토론을 찾을 수 없어요. <a style="color: var(--kk-blue)" href={'/discuss/' + slug(data.subject)}>토론 목록으로</a></p>
+			<p class="mt-6" style="color: var(--kk-muted)">이 토론을 찾을 수 없어요. <a style="color: var(--kk-blue)" href={'/discuss/' + slug(data.subject)}>토론 목록으로 돌아가기</a></p>
 		{:else}
 			<h2 class="mt-6 mb-3 text-2xl font-extrabold">{@html t.heading}</h2>
 			<div class="rounded border p-4" style="border-color: var(--kk-line-strong); background: var(--kk-surface-2)"><div class="wiki">{@html rewriteLinks(t.html)}</div></div>
@@ -58,6 +58,6 @@
 			</form>
 		{/if}
 	{:catch}
-		<p class="mt-6">불러오지 못했어요.</p>
+		<p class="mt-6">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
 	{/await}
 </article>

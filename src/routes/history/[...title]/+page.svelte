@@ -59,7 +59,7 @@
 			</ul>
 			<div class="mt-4"><Pager base={'/history/' + slug(data.title)} prev={pg.prev} next={pg.next} /></div>
 		{:catch}
-			<p class="py-8 text-center">불러오지 못했어요.</p>
+			<p class="py-8 text-center">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
 		{/await}
 	</form>
 </article>

@@ -176,7 +176,7 @@
 						{#if moreOpen}
 							<div class="kk-card absolute top-11 right-0 z-30 flex w-48 flex-col p-1 text-sm font-bold shadow-lg" role="menu">
 								<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(data.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
-								<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>ACL</a>
+								<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
 							</div>
 						{/if}
 					</div>
@@ -188,7 +188,7 @@
 				{#if m?.total}
 					<div class="mt-4"><CategoryMembers members={m} ns={data.site.ns} /></div>
 				{:else}
-					<p class="mt-6">해당 문서를 찾을 수 없습니다.</p>
+					<p class="mt-6">해당 문서를 찾을 수 없어요.</p>
 					<a class="kk-btn-blue mt-5" href={editPath(data.title)}>새 문서 만들기</a>
 				{/if}
 			{/await}
@@ -198,7 +198,7 @@
 			<div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
 				<div class="min-w-0">
 					<h1 class="text-[2rem] leading-tight font-extrabold">{#if titleHasNs(a.title)}<NsTitle title={a.title} ns={data.site.ns} />{:else}{@html a.displaytitle}{/if}</h1>
-					{#if a.touched}<p class="mt-1 text-sm" style="color: var(--kk-muted)">최근 수정 시각: {fmt(a.touched)}</p>{/if}
+					{#if a.touched}<p class="mt-1 text-sm" style="color: var(--kk-muted)">최근 편집 시각: {fmt(a.touched)}</p>{/if}
 				</div>
 				<div class="seg ml-auto" role="group" aria-label="문서 도구">
 					<button type="button" disabled={watchBusy} onclick={() => toggleWatch(a.title)} aria-pressed={watched} aria-label={watched ? '주시 해제' : '주시'} title={watched ? '주시 해제' : '주시 문서에 추가'}><span class="material-symbols-outlined" style="font-size:18px; {watched ? "font-variation-settings:'FILL' 1; color:#f59e0b" : ''}" aria-hidden="true">star</span></button>
@@ -211,7 +211,7 @@
 					{#if moreOpen}
 						<div class="kk-card absolute top-11 right-0 z-30 flex w-48 flex-col p-1 text-sm font-bold shadow-lg" role="menu">
 							<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href={'/backlink/' + slug(a.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">anchor</span>역링크</a>
-							<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${a.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>ACL</a>
+							<a role="menuitem" class="flex items-center gap-2 rounded px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${a.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
 						</div>
 					{/if}
 				</div>
@@ -275,7 +275,7 @@
 	</div>
 	<div class="min-h-28 px-5 py-5 leading-7">
 		<p>{denyMsg}</p>
-		<p class="mt-2 text-sm" style="color: var(--kk-muted)">자세한 내용은 <a style="color: var(--kk-blue)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}" onclick={() => (denyMsg = null)}>ACL</a>을 확인하시기 바랍니다.</p>
+		<p class="mt-2 text-sm" style="color: var(--kk-muted)">자세한 내용은 <a style="color: var(--kk-blue)" href="/mw?src={encodeURIComponent(`/index.php?title=${data.title}&action=protect`)}" onclick={() => (denyMsg = null)}>문서 보호 설정</a>을 확인해 주세요.</p>
 	</div>
 	<div class="flex justify-end border-t px-5 py-3" style="border-color: var(--kk-line)"><button type="button" class="kk-btn" onclick={() => (denyMsg = null)}>닫기</button></div>
 </dialog>

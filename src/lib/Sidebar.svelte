@@ -12,7 +12,7 @@
 <section class="kk-card p-4" aria-label="최근 변경">
 	<div class="mb-2 flex items-center justify-between">
 		<h2 class="flex items-center gap-1.5 font-extrabold"><span class="material-symbols-outlined" style="font-size:20px; color: var(--kk-muted)" aria-hidden="true">history</span>최근 변경</h2>
-		<a href="/recent" class="grid h-6 w-6 place-items-center" aria-label="더 보기"><span class="material-symbols-outlined" style="font-size:20px">chevron_right</span></a>
+		<a href="/recent" class="grid h-6 w-6 place-items-center" aria-label="최근 변경 더 보기"><span class="material-symbols-outlined" style="font-size:20px">chevron_right</span></a>
 	</div>
 	<ul class="text-sm">
 		{#await recent}
@@ -27,7 +27,7 @@
 				<li class="py-2 text-xs" style="color: var(--kk-muted)">변경 내역이 없어요.</li>
 			{/each}
 		{:catch}
-			<li class="py-2 text-xs" style="color: var(--kk-muted)">불러오지 못했어요.</li>
+			<li class="py-2 text-xs" style="color: var(--kk-muted)">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</li>
 		{/await}
 	</ul>
 </section>

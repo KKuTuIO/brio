@@ -15,17 +15,17 @@
 	const slug = (t: string) => t.replace(/ /g, '_');
 </script>
 
-<svelte:head><title>{data.talk ? '최근 토론' : '최근 변경내역'} - {page.data.site.sitename}</title></svelte:head>
+<svelte:head><title>{data.talk ? '최근 토론' : '최근 변경'} - {page.data.site.sitename}</title></svelte:head>
 
 <article class="kk-card p-4 sm:p-7">
-	<h1 class="text-[2rem] leading-tight font-extrabold">{data.talk ? '최근 토론' : '최근 변경내역'}</h1>
+	<h1 class="text-[2rem] leading-tight font-extrabold">{data.talk ? '최근 토론' : '최근 변경'}</h1>
 	<div class="seg mt-5" role="tablist">
 		{#each TABS as t (t.key)}<a role="tab" href={q(t.key)} aria-current={data.type === t.key ? 'page' : undefined} aria-selected={data.type === t.key}>{t.label}</a>{/each}
 	</div>
 	<div class="mt-4 overflow-x-auto">
 		<table class="w-full min-w-[34rem] text-sm">
 			<thead>
-				<tr class="border-b-2 text-left" style="border-color: var(--kk-line-strong)"><th class="py-2.5 pr-3">문서</th><th class="px-3">기능</th><th class="px-3">수정자</th><th class="pl-3">수정 시간</th></tr>
+				<tr class="border-b-2 text-left" style="border-color: var(--kk-line-strong)"><th class="py-2.5 pr-3">문서</th><th class="px-3">기능</th><th class="px-3">편집자</th><th class="pl-3">편집 시간</th></tr>
 			</thead>
 			<tbody>
 				{#await data.changes}
@@ -53,7 +53,7 @@
 						<tr><td colspan="4" class="py-10 text-center" style="color: var(--kk-muted)">변경 내역이 없어요.</td></tr>
 					{/each}
 				{:catch}
-					<tr><td colspan="4" class="py-10 text-center">불러오지 못했어요.</td></tr>
+					<tr><td colspan="4" class="py-10 text-center">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</td></tr>
 				{/await}
 			</tbody>
 		</table>

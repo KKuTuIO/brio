@@ -2,13 +2,13 @@
 	import HistoryHead from '$lib/HistoryHead.svelte';
 	import Pager from '$lib/Pager.svelte';
 	import { userPage } from '$lib/ns';
-	import { articlePath } from '$lib/wikitext';
+	import { articlePath, euro } from '$lib/wikitext';
 	let { data } = $props();
 	const pad = (n: number) => String(n).padStart(2, '0');
 	const fmt = (iso: string) => { const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 	const slug = (t: string) => t.replace(/ /g, '_');
 	const enc = encodeURIComponent;
-	const what = { move: '문서 이동', delete: '문서 삭제', restore: '문서 복구', protect: 'ACL 변경', other: '문서 작업', create: '새 문서' } as const;
+	const what = { move: '문서 이동', delete: '문서 삭제', restore: '문서 복구', protect: '문서 보호 설정 변경', other: '문서 작업', create: '새 문서' } as const;
 	const icon = { move: 'drive_file_move', delete: 'delete', restore: 'restore_from_trash', protect: 'policy', other: 'history', create: 'add' } as const;
 	const btn = 'rounded border px-2 py-0.5 text-xs';
 </script>
@@ -45,7 +45,7 @@
 							{@const e = it.event}
 							<p class="leading-7">
 								{#if e.anon}<b style="color: var(--kk-blue)">{e.user}</b>{:else}<a class="font-bold" style="color: var(--kk-blue)" href={articlePath(userPage(e.user, data.site.ns))}>{e.user}</a>{/if}
-								사용자가 {what[e.kind]}{#if e.kind === 'move' && e.target} <a style="color: var(--kk-blue)" href={articlePath(e.target)}>{e.target}</a>로{/if}
+								사용자가 {#if e.kind === 'move' && e.target}문서를 <a style="color: var(--kk-blue)" href={articlePath(e.target)}>{e.target}</a>{euro(e.target)} 이동했어요{:else}{what[e.kind]}{/if}
 							</p>
 							{#if e.comment}<p class="text-sm" style="color: var(--kk-muted)">{e.comment}</p>{/if}
 							<p class="mt-0.5 tabular-nums" style="color: var(--kk-muted)">{fmt(e.ts)}</p>
@@ -58,6 +58,6 @@
 		</ol>
 		<div class="mt-6"><Pager base={'/activity/' + slug(data.title)} prev={act.prev} next={act.next} /></div>
 	{:catch}
-		<p class="mt-6 text-center">불러오지 못했어요.</p>
+		<p class="mt-6 text-center">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
 	{/await}
 </article>

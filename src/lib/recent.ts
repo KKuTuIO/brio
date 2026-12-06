@@ -4,6 +4,6 @@ export const TABS = [
 	{ key: 'create', label: '새 문서' },
 	{ key: 'delete', label: '삭제' },
 	{ key: 'move', label: '이동' },
-	{ key: 'revert', label: '되돌림' }
+	{ key: 'revert', label: '되돌리기' }
 ] as const;
 

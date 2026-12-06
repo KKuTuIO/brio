@@ -55,7 +55,7 @@
 		</nav>
 
 		<div class="ml-auto flex min-w-0 items-center gap-1.5">
-			<a href="/random" class="hidden h-9 w-9 shrink-0 place-items-center rounded-md hover:brightness-95 sm:grid" style="background: var(--nm-field); color: var(--kk-accent-strong)" aria-label="아무 문서로 이동" title="아무 문서로 이동"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">shuffle</span></a>
+			<a href="/random" class="hidden h-9 w-9 shrink-0 place-items-center rounded-md hover:brightness-95 sm:grid" style="background: var(--nm-field); color: var(--kk-accent-strong)" aria-label="무작위 문서 열기" title="무작위 문서 열기"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">shuffle</span></a>
 			<SearchBox variant="desktop" />
 			<NotificationBell {specialNames} />
 			<div class="relative" use:outside={() => (userMenu = false)}>
@@ -76,12 +76,12 @@
 							</div>
 							<button role="menuitem" class="{item} text-left" onclick={() => { userMenu = false; ui.settingsOpen = true; }}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">settings</span>설정</button>
 							<button role="menuitem" class="{item} text-left" onclick={() => { toggleTheme(); dark = isDark(); }}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">{dark ? 'light_mode' : 'dark_mode'}</span>{dark ? '밝은 화면으로' : '어두운 화면으로'}</button>
-							<button role="menuitem" class="{item} text-left" onclick={toggleWide}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">{ui.wide ? 'close_fullscreen' : 'open_in_full'}</span>{ui.wide ? '좁은 화면으로' : '넓은 화면으로'}</button>
+							<button role="menuitem" class="{item} text-left" onclick={toggleWide}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">{ui.wide ? 'close_fullscreen' : 'open_in_full'}</span>{ui.wide ? '좁은 레이아웃으로' : '넓은 레이아웃으로'}</button>
 							{#if !session.anon}
 								<div class="my-1 border-t" style="border-color: var(--kk-line)"></div>
 								<a role="menuitem" class={item} href="/w/Special:Preferences" data-sveltekit-reload onclick={() => (userMenu = false)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">info</span>내 정보</a>
 								<a role="menuitem" class={item} href={articlePath(userPage(session.name, ns))} onclick={() => (userMenu = false)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">home_work</span>내 사용자 문서</a>
-								<a role="menuitem" class={item} href="/w/Special:Watchlist" data-sveltekit-reload onclick={() => (userMenu = false)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">book_2</span>내 문서함</a>
+								<a role="menuitem" class={item} href="/w/Special:Watchlist" data-sveltekit-reload onclick={() => (userMenu = false)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">book_2</span>내 주시 문서</a>
 							{/if}
 							<div class="my-1 border-t" style="border-color: var(--kk-line)"></div>
 							<a role="menuitem" class={item} href="/w/Special:Contributions/{encodeURIComponent(session.name)}" data-sveltekit-reload onclick={() => (userMenu = false)}><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">description</span>내 기여 목록</a>

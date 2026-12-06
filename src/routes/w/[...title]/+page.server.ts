@@ -13,6 +13,7 @@ export type Reroute = { to: string; hard: boolean } | null;
 
 export async function load({ params, request, url, locals, isDataRequest, setHeaders }) {
 	const title = params.title.replace(/_/g, ' ');
+	if (/^(?:special|특수):\s*(?:linkaccounts|계정\s*연결)$/i.test(title.trim())) redirect(302, '/link');
 	const cookie = request.headers.get('cookie') ?? undefined;
 	const noRedirect = url.searchParams.get('redirect') === 'no';
 	setHeaders({ 'cache-control': 'private, no-cache' });

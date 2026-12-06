@@ -49,15 +49,15 @@
 		{/if}
 		{#if t.exists}<p class="mt-2 text-xs"><a style="color: var(--kk-blue)" href={'/history/' + slug(data.talkTitle)}>토론 문서 역사</a></p>{/if}
 	{:catch}
-		<p>불러오지 못했어요.</p>
+		<p>불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
 	{/await}
 
 	<hr class="my-6 border-dashed" style="border-color: var(--kk-line-strong)" />
 	<h2 class="mb-3 text-xl font-extrabold">새 주제 생성</h2>
 	<form class="flex flex-col gap-2" onsubmit={submit}>
-		<label class="text-sm" for="topic">주제 :</label>
+		<label class="text-sm" for="topic">주제:</label>
 		<input id="topic" class="kk-input h-10 px-3 text-base" bind:value={topic} required maxlength="200" />
-		<label class="text-sm" for="body">내용 :</label>
+		<label class="text-sm" for="body">내용:</label>
 		<textarea id="body" class="kk-input min-h-32 p-3 text-base" bind:value={text} required></textarea>
 		{#if session.loaded && session.anon}<p class="text-sm font-bold" style="color: var(--kk-danger)">비로그인 상태로 토론에 참여합니다. 토론 내역에 IP({session.name}) 주소 전체가 영구히 기록됩니다.</p>{/if}
 		{#if error}<p role="alert" class="alert font-bold" style="background: var(--kk-danger-soft); color: var(--kk-danger)">{error}</p>{/if}

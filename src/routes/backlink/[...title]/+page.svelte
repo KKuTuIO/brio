@@ -40,6 +40,6 @@
 			{/each}
 		{/if}
 	{:catch}
-		<p class="mt-6">불러오지 못했어요.</p>
+		<p class="mt-6">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
 	{/await}
 </article>

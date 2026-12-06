@@ -1,4 +1,5 @@
 import type { Handle } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 import { mwProxy } from '$lib/server/mw';
 import { loadSite } from '$lib/server/site';
 import { embedSrc, SKIN, toShellPath } from '$lib/mwUrl';
@@ -75,6 +76,20 @@ export const handle: Handle = async ({ event, resolve }) => {
 				else if (loc.startsWith('/index.php?') && !/[?&]useskin=/.test(loc)) loc += (loc.includes('#') ? '' : '') + '&useskin=' + SKIN;
 			}
 			headers.set('location', loc);
+		}
+		// 화면(iframe) 안에서 다른 사이트(IdP 등)로 보내는 리다이렉트는 그 안에서 열 수 없다. 상위 창이 이동하도록 알린다.
+		if (inFrame && res.status >= 300 && res.status < 400) {
+			const to = res.headers.get('location');
+			let off: URL | null = null;
+			try {
+				off = to ? new URL(to, event.url.origin) : null;
+			} catch {}
+			if (off && off.protocol === 'https:' && off.origin !== event.url.origin && off.host !== new URL(env.MW_ORIGIN ?? 'http://127.0.0.1:8080').host) {
+				const out = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+				for (const c of res.headers.getSetCookie()) out.append('set-cookie', c);
+				const url = JSON.stringify(off.href).replace(/</g, '\\u003c');
+				return new Response(`<!doctype html><meta charset="utf-8"><script>parent.postMessage({ brioNavigate: ${url} }, location.origin)</script>`, { status: 200, headers: out });
+			}
 		}
 		if (inFrame) {
 			headers.delete('x-frame-options');

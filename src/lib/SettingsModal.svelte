@@ -15,7 +15,7 @@
 				{ key: 'footnote', label: '각주 표시 형식', options: [['browser', '브라우저 기본'], ['popover', '팝오버'], ['popup', '팝업'], ['expand', '펼침']] },
 				{ key: 'image', label: '이미지', options: [['show', '보이기'], ['hide', '숨기기']] },
 				{ key: 'categoryPos', label: '분류 위치', options: [['top', '상단'], ['bottom', '하단'], ['both', '모두']] },
-				{ key: 'fontSize', label: '글자 크기', options: [['-2', '더 작게'], ['-1', '작게'], ['0', '사용하지 않음'], ['1', '크게'], ['2', '더 크게'], ['3', '매우 크게']] },
+				{ key: 'fontSize', label: '글자 크기', options: [['-2', '더 작게'], ['-1', '작게'], ['0', '기본 크기'], ['1', '크게'], ['2', '더 크게'], ['3', '매우 크게']] },
 				{ key: 'extIcon', label: '항상 외부 링크 아이콘을 표시하기' },
 				{ key: 'absoluteTime', label: '상대 시간 표기를 사용하지 않음' }
 			]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articlePath, editPath, localizeLinks, rewriteLinks } from './wikitext';
+import { articlePath, editPath, euro, localizeLinks, plainMessage, rewriteLinks } from './wikitext';
 
 describe('rewriteLinks', () => {
 	it('sends red links and section edits to our editor', () => {
@@ -39,5 +39,24 @@ describe('backend host links in previews', () => {
 		expect(out).toContain('href="/edit/A"');
 		expect(out).toContain('href="/history/A_b"');
 		expect(out).toContain('href="/w/A?useskin=x"');
+	});
+});
+
+describe('plainMessage', () => {
+	it('keeps only the text of wiki links and markup', () => {
+		expect(plainMessage('이미 있다면 [[Special:LinkAccounts|계정 연결]]을 이용하세요.')).toBe('이미 있다면 계정 연결을 이용하세요.');
+		expect(plainMessage("[[대문]] '''굵게''' <b>태그</b>")).toBe('대문 굵게 태그');
+		expect(plainMessage(undefined)).toBe('');
+	});
+});
+
+describe('euro', () => {
+	it('picks 로/으로 by the final consonant', () => {
+		expect(euro('위키 문법')).toBe('으로');
+		expect(euro('도움말')).toBe('로');
+		expect(euro('끄투')).toBe('로');
+		expect(euro('리오위키 ')).toBe('로');
+		expect(euro('KKuTu')).toBe('(으)로');
+		expect(euro('')).toBe('(으)로');
 	});
 });

@@ -280,7 +280,7 @@
 		{#if denied}
 			<div role="alert" class="alert mt-4 flex flex-wrap items-center gap-x-2 font-bold" style="background: var(--kk-warn-soft); color: var(--kk-warn)">
 				<span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">lock</span>{denied}
-				<span class="font-normal">원문은 볼 수 있어요.</span> <a class="underline" href="/mw?src={encodeURIComponent(`/index.php?title=${title}&action=protect`)}">ACL</a>
+				<span class="font-normal">원문은 볼 수 있어요.</span> <a class="underline" href="/mw?src={encodeURIComponent(`/index.php?title=${title}&action=protect`)}">문서 보호 설정</a>
 			</div>
 		{/if}
 		{#if conflict}

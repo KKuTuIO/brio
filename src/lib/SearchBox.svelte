@@ -65,7 +65,7 @@
 
 <form onsubmit={submit} role="search" use:outside style="background: var(--nm-field); color: var(--nm-field-text)" class={variant === 'desktop' ? 'relative hidden h-9 min-w-0 items-center rounded-md px-2 sm:flex sm:w-56 lg:w-72' : 'relative flex h-11 items-center border-t border-white/20 sm:hidden'}>
 	{#if variant === 'mobile'}
-		<a href="/random" class="grid h-full w-11 place-items-center border-r" style="border-color: var(--nm-field-line)" aria-label="아무 문서로 이동"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">shuffle</span></a>
+		<a href="/random" class="grid h-full w-11 place-items-center border-r" style="border-color: var(--nm-field-line)" aria-label="무작위 문서 열기"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">shuffle</span></a>
 	{/if}
 	<input
 		class="h-full min-w-0 flex-1 bg-transparent {variant === 'mobile' ? 'px-3 text-base' : 'px-1 text-sm'} outline-none placeholder:opacity-60 placeholder:text-current"

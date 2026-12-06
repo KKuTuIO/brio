@@ -60,3 +60,21 @@ export type Section = { toclevel: number; level: string; line: string; number: s
 export function tocOf(sections: Section[]): Section[] {
 	return sections.filter((s) => !s.index.startsWith('T-') && s.index !== '');
 }
+
+// 위키 메시지는 [[문서|글자]] 같은 위키 문법이 섞여 있어, 화면에는 글자만 보여 준다.
+export function plainMessage(m: unknown): string {
+	return String(m ?? '')
+		.replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, '$2')
+		.replace(/\[\[([^\]]*)\]\]/g, '$1')
+		.replace(/'{2,}/g, '')
+		.replace(/<[^>]+>/g, '')
+		.trim();
+}
+
+// 가변 값(문서 이름 등) 뒤에 붙는 방향 조사. 받침이 없거나 ㄹ이면 '로', 있으면 '으로'. 한글이 아니면 '(으)로'.
+export function euro(word: string): string {
+	const c = [...word.trim()].pop()?.charCodeAt(0) ?? 0;
+	if (c < 0xac00 || c > 0xd7a3) return '(으)로';
+	const jong = (c - 0xac00) % 28;
+	return jong === 0 || jong === 8 ? '로' : '으로';
+}
