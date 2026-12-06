@@ -37,7 +37,7 @@
 						<!-- GitHub Octicons mark-github (MIT, https://github.com/primer/octicons) -->
 						<svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" /></svg>
 					{:else}
-						<img src="/brand/bi_white.svg" alt="" aria-hidden="true" class="bi h-5 w-auto transition" />
+						<span class="bi" aria-hidden="true"></span>
 					{/if}
 				</a>
 			</li>
@@ -46,12 +46,13 @@
 </nav>
 
 <style>
-	/* 흰색 로고. 평소엔 눌러 둔 톤, hover/focus 때 원래 흰색. 다크에서는 덜 눌러서 보이게 한다. */
-	.bi { filter: brightness(0) opacity(0.5); }
-	:global(.group:hover) .bi, :global(.group:focus-visible) .bi { filter: none; }
-	:global(:root[data-theme='dark']) .bi { filter: opacity(0.7); }
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme='light'])) .bi { filter: opacity(0.7); }
+	/* 끄투리오 심볼. 다른 아이콘과 같은 currentColor를 쓰도록 마스크로 그려서, 어느 색 구성에서도 톤이 같다. */
+	.bi {
+		display: block;
+		width: 1.7rem;
+		height: 1.3rem;
+		background-color: currentColor;
+		-webkit-mask: url('/brand/bi_white.svg') center / contain no-repeat;
+		mask: url('/brand/bi_white.svg') center / contain no-repeat;
 	}
-	:global(:root[data-theme='dark']) :global(.group:hover) .bi, :global(:root[data-theme='dark']) :global(.group:focus-visible) .bi { filter: none; }
 </style>

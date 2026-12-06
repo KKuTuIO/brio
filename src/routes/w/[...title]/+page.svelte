@@ -164,8 +164,8 @@
 		<article class="kk-card min-w-0 p-5 sm:p-7">
 			<div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
 				<h1 class="min-w-0 text-[2rem] leading-tight font-extrabold"><NsTitle title={data.title} ns={data.site.ns} /></h1>
-				<div class="ml-auto flex items-start gap-2">
-					<div class="seg" role="group" aria-label="문서 도구">
+				<div class="flex w-full items-start gap-2 sm:ml-auto sm:w-auto">
+					<div class="seg min-w-0 flex-1 sm:flex-none" role="group" aria-label="문서 도구">
 						<button type="button" disabled={watchBusy} onclick={() => toggleWatch(data.title)} aria-pressed={watched} aria-label={watched ? '주시 해제' : '주시'} title={watched ? '주시 해제' : '주시 문서에 추가'}><span class="material-symbols-outlined" style="font-size:18px; {watched ? "font-variation-settings:'FILL' 1; color:#f59e0b" : ''}" aria-hidden="true">star</span></button>
 						<a href={editPath(data.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">edit_square</span>편집</a>
 						<a href={'/discuss/' + slug(data.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">forum</span>토론</a>
@@ -200,7 +200,8 @@
 					<h1 class="text-[2rem] leading-tight font-extrabold">{#if titleHasNs(a.title)}<NsTitle title={a.title} ns={data.site.ns} />{:else}{@html a.displaytitle}{/if}</h1>
 					{#if a.touched}<p class="mt-1 text-sm" style="color: var(--kk-muted)">최근 편집 시각: {fmt(a.touched)}</p>{/if}
 				</div>
-				<div class="seg ml-auto" role="group" aria-label="문서 도구">
+				<div class="flex w-full items-start gap-2 sm:ml-auto sm:w-auto">
+				<div class="seg min-w-0 flex-1 sm:flex-none" role="group" aria-label="문서 도구">
 					<button type="button" disabled={watchBusy} onclick={() => toggleWatch(a.title)} aria-pressed={watched} aria-label={watched ? '주시 해제' : '주시'} title={watched ? '주시 해제' : '주시 문서에 추가'}><span class="material-symbols-outlined" style="font-size:18px; {watched ? "font-variation-settings:'FILL' 1; color:#f59e0b" : ''}" aria-hidden="true">star</span></button>
 					{#if a.editDenied}<button type="button" onclick={() => (denyMsg = a.editDenied)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">edit_square</span>편집{#if a.protection}<span class="material-symbols-outlined" style="font-size:15px; color: var(--kk-muted)" aria-label="편집 보호됨 ({a.protection})" title="편집 보호됨 ({a.protection})">lock</span>{/if}</button>{:else}<a href={editPath(a.title)}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">edit_square</span>편집{#if a.protection}<span class="material-symbols-outlined" style="font-size:15px; color: var(--kk-muted)" aria-label="편집 보호됨 ({a.protection})" title="편집 보호됨 ({a.protection})">lock</span>{/if}</a>{/if}
 					<a href={'/discuss/' + slug(isTalk(a.title, ns) ? (talkOf(a.title, ns) ?? a.title) : a.title)} class:has-talk={a.talkExists} aria-current={isTalk(a.title, ns) ? 'page' : undefined} title={a.talkExists ? '토론이 있어요' : undefined}><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">forum</span>토론</a>
@@ -214,6 +215,7 @@
 							<a role="menuitem" class="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-(--kk-accent-soft)" href="/mw?src={encodeURIComponent(`/index.php?title=${a.title}&action=protect`)}"><span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">policy</span>문서 보호</a>
 						</div>
 					{/if}
+				</div>
 				</div>
 			</div>
 			{#if data.rev}

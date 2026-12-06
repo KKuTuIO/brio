@@ -18,6 +18,25 @@
 	let { children, data } = $props();
 	$effect(() => applyPrefs());
 	let tocOpen = $state(false);
+	// 폰에서는 스크롤 버튼이 글을 가리므로, 맨 위와 내리는 동안은 숨기고 위로 올릴 때만 보인다.
+	// 데스크톱은 항상 보인다(CSS가 폰에서만 기본으로 숨긴다).
+	let fabShow = $state(false);
+	let lastY = 0;
+	$effect(() => {
+		const cur = y;
+		if (!matchMedia('(max-width: 639px)').matches) {
+			fabShow = true;
+		} else if (cur <= 200) {
+			fabShow = false;
+			lastY = cur;
+		} else if (cur > lastY + 12) {
+			fabShow = false;
+			lastY = cur;
+		} else if (cur < lastY - 12) {
+			fabShow = true;
+			lastY = cur;
+		}
+	});
 	function tocJump(e: Event, anchor: string) {
 		if (!(e.target as Element).closest('a')) location.hash = anchor;
 		tocOpen = false;
@@ -69,7 +88,7 @@
 	</nav>
 {/if}
 
-<div class="page-fab" style="--fab-left: {ui.wide ? 'calc(100% - 3.25rem)' : 'min(calc(50% + 700px + 0.75rem), calc(100% - 3.25rem))'}">
+<div class="page-fab" class:page-fab-show={fabShow} style="--fab-left: {ui.wide ? 'calc(100% - 3.25rem)' : 'min(calc(50% + 700px + 0.75rem), calc(100% - 3.25rem))'}">
 	{#if ui.toc.length && prefs.tocButton !== 'disabled'}
 		{#if prefs.tocButton === 'popup'}
 			<button type="button" data-toc-button aria-label="목차" aria-expanded={tocOpen} onclick={() => (tocOpen = !tocOpen)}><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span class="page-fab-tip">목차</span></button>
