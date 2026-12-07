@@ -1,7 +1,7 @@
 import { articlePath, editPath } from './wikitext';
 
 const enc = encodeURIComponent;
-export const SKIN = 'monobook';
+export const SKIN = 'vacio';
 
 export function embedSrc(title: string, search = ''): string {
 	const q = new URLSearchParams(search);

@@ -5,7 +5,7 @@ const O = 'http://x';
 const sp = ['특수', 'special'];
 describe('toShellPath', () => {
 	it('keeps pretty article/special paths and drops the skin switch', () => {
-		expect(toShellPath('/w/Special:Preferences?useskin=monobook', O, sp)).toBe('/w/Special:Preferences');
+		expect(toShellPath('/w/Special:Preferences?useskin=vacio', O, sp)).toBe('/w/Special:Preferences');
 		expect(toShellPath('/w/%EB%8C%80%EB%AC%B8', O, sp)).toBe('/w/%EB%8C%80%EB%AC%B8');
 	});
 	it('maps index.php views to our screens', () => {
@@ -22,9 +22,9 @@ describe('toShellPath', () => {
 	});
 });
 describe('embed addresses', () => {
-	it('adds the bare skin', () => {
-		expect(embedSrc('Special:Contributions/Admin', '?limit=50')).toBe('/index.php?limit=50&title=Special%3AContributions%2FAdmin&useskin=monobook');
-		expect(embedFrom('/index.php?title=A&action=protect')).toBe('/index.php?title=A&action=protect&useskin=monobook');
+	it('selects Vacio for embedded screens, replacing any previous skin', () => {
+		expect(embedSrc('Special:Contributions/Admin', '?limit=50')).toBe('/index.php?limit=50&title=Special%3AContributions%2FAdmin&useskin=vacio');
+		expect(embedFrom('/index.php?title=A&action=protect&useskin=monobook')).toBe('/index.php?title=A&action=protect&useskin=vacio');
 		expect(embedFrom('/elsewhere')).toBeNull();
 	});
 });

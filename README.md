@@ -30,6 +30,16 @@ cp .env.example .env
 pnpm dev
 ```
 
+## Vacio 스킨 설치
+
+Brio를 배포하기 전에 MediaWiki 1.43 이상 백엔드에 `skins/Vacio` 디렉터리를 복사하고 `LocalSettings.php`에 추가하세요.
+
+```php
+wfLoadSkin( 'Vacio' );
+```
+
+백엔드에서 `/index.php?title=Special:Version&useskin=vacio`로 방문하여 정상 설치 윰무를 확인할 수 있습니다.
+
 ## 환경변수 일람
 
 | 키              | 비고                                            |

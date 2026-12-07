@@ -1,0 +1,26 @@
+{
+	"name": "Vacio",
+	"version": "1.0.0",
+	"descriptionmsg": "vacio-desc",
+	"namemsg": "skinname-vacio",
+	"license-name": "GPL-3.0-or-later",
+	"type": "skin",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"ValidSkinNames": {
+		"vacio": {
+			"class": "SkinMustache",
+			"args": [
+				{
+					"name": "vacio",
+					"responsive": true
+				}
+			]
+		}
+	},
+	"MessagesDirs": {
+		"Vacio": ["i18n"]
+	},
+	"manifest_version": 2
+}

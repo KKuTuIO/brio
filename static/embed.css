@@ -1,11 +1,7 @@
-
-.brio-embed #column-one, .brio-embed #footer, .brio-embed #siteSub, .brio-embed #jump-to-nav, .brio-embed .mw-indicators, .brio-embed #p-cactions, .brio-embed #p-personal, .brio-embed #p-logo, .brio-embed .portlet, .brio-embed #mw-head, .brio-embed #mw-panel { display: none !important; }
-.brio-embed #globalWrapper, .brio-embed #column-content, .brio-embed #content, .brio-embed #bodyContent, .brio-embed #mw-content-text { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; width: auto !important; max-width: none !important; float: none !important; position: static !important; min-width: 0 !important; }
-.brio-embed body, .brio-embed #bodyContent, .brio-embed #content { font: inherit !important; font-size: 15px !important; line-height: 1.65; color: var(--kk-text) !important; background: transparent !important; }
 html.brio-embed { background: transparent; color: var(--kk-text); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
 .brio-embed body { margin: 0; padding: 0; background: transparent; color: inherit; }
 
-.brio-embed body > form, .brio-embed #firstHeading, .brio-embed #mw-content-subtitle:empty, .brio-embed .mw-fallbackSearchButton, .brio-embed #siteSub, .brio-embed #jump-to-nav, .brio-embed .printfooter, .brio-embed #catlinks:empty { display: none !important; }
+.brio-embed #firstHeading, .brio-embed .printfooter, .brio-embed #catlinks:empty { display: none !important; }
 .brio-embed .mw-body, .brio-embed .mw-body-content { margin: 0; padding: 0; max-width: none; background: none; }
 .brio-embed a { color: var(--kk-blue); text-decoration: none; } .brio-embed a:hover { text-decoration: underline; }
 .brio-embed a.new { color: var(--kk-red-link); }
