@@ -41,6 +41,12 @@ pnpm dev
 | `RC_NAMESPACES` | '최근 수정'에 표출할 문서 수 (default `0        | 4   | 10  | 12  | 14`) |
 | `NOINDEX`       | 검색 엔진 검색 차단 (기본값: `0`)               |
 
+## robots.txt
+
+`src/routes/robots.txt/policy.txt`를 수정한 뒤 다시 빌드하고 배포하면 `/robots.txt`에 해당 내용이 그대로 제공됩니다. 파일을 비워 두면 기존 자동 생성 규칙(`NOINDEX=1`이면 크롤링 차단, 아니면 사이트맵 포함)을 사용합니다. 이 파일은 `NOINDEX`의 페이지 메타 태그나 사이트맵 설정을 변경하지 않습니다.
+
+Cloudflare의 관리형 `robots.txt`가 활성화되어 있으면 Cloudflare가 자체 규칙을 응답 앞에 추가할 수 있습니다.
+
 ## 라이선스
 
 brio는 GPL-3.0-or-later 라이선스로 배포됩니다. 라이선스 전문은 `LICENSE`에서 확인할 수 있으며, 내부 컴포넌트 중 특수한 라이선스가 적용되는 경우 `OPENSOURCE_LICENSE.md`에 작성했습니다.
