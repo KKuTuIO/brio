@@ -23,22 +23,23 @@ Brio는 끄투리오 개발팀에서 ❤️을 담아 제작합니다.
 - Action API 사용 가능한 미디어위키 (>= v1.4.3)
 
 ## 시작하기
+### 미디어위키 백엔드 서버
+백엔드 서버에 최소한의 렌더러를 통해 Brio에 필요한 에셋만 제공 받는 스킨인 **Vacio**를 설치해야 합니다.
 
+Vacio를 설치하기 위해서는 MediaWiki 1.43 이상이 필요하며, 본 저장소의 `skins/Vacio` 디렉터리를 복사하고 `LocalSettings.php`에 추가하면 됩니다.
+
+설치 대상 백엔드에서 `/index.php?title=Special:Version&useskin=vacio`로 방문하여 정상 설치 유무를 확인할 수 있습니다.
+```php
+wfLoadSkin( 'Vacio' );
+```
+
+### 프런트엔드 서버
+서버는 [Cloudflare Pages](https://www.cloudflare.com/products/pages/) 등 서버리스 클라우드로 갈음할 수 있습니다.
 ```sh
 pnpm install
 cp .env.example .env
 pnpm dev
 ```
-
-## Vacio 스킨 설치
-
-Brio를 배포하기 전에 MediaWiki 1.43 이상 백엔드에 `skins/Vacio` 디렉터리를 복사하고 `LocalSettings.php`에 추가하세요.
-
-```php
-wfLoadSkin( 'Vacio' );
-```
-
-백엔드에서 `/index.php?title=Special:Version&useskin=vacio`로 방문하여 정상 설치 윰무를 확인할 수 있습니다.
 
 ## 환경변수 일람
 
