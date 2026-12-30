@@ -1,12 +1,12 @@
-import { env } from '$env/dynamic/private';
+import { config } from './config';
 import { mwRead } from './mw';
 import { localMedia, type FileInfo } from '../files';
 
-export async function loadFile(title: string, cookie: string | undefined, server: string | null): Promise<FileInfo | null> {
-	const hosts = [new URL(env.MW_ORIGIN ?? 'http://127.0.0.1:18088').host, ...(server ? [new URL(server).host] : [])];
+export async function loadFile(title: string, server: string | null): Promise<FileInfo | null> {
+	const hosts = [new URL(config.mwOrigin || location.origin).host, ...(server ? [new URL(server).host] : [])];
 	const [info, usage] = await Promise.all([
-		mwRead({ action: 'query', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime|user|timestamp|comment', iilimit: '10', iiurlwidth: '1280' }, { cookie, tag: title }).catch(() => null),
-		mwRead({ action: 'query', list: 'imageusage', iutitle: title, iulimit: '30' }, { cookie, tag: title }).catch(() => null)
+		mwRead({ action: 'query', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime|user|timestamp|comment', iilimit: '10', iiurlwidth: '1280' }, { tag: title }).catch(() => null),
+		mwRead({ action: 'query', list: 'imageusage', iutitle: title, iulimit: '30' }, { tag: title }).catch(() => null)
 	]);
 	const ii: any[] = info?.query?.pages?.[0]?.imageinfo ?? [];
 	if (!ii.length) return null;

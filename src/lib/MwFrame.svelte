@@ -6,6 +6,7 @@
 	let { src, specialNames, ontitle }: { src: string; specialNames: string[]; ontitle?: (t: string) => void } = $props();
 	let frame: HTMLIFrameElement | undefined = $state();
 	let loaded = $state(false);
+	let blocked = $state(false);
 	let height = $state(360);
 	let cleanup: (() => void) | undefined;
 
@@ -20,7 +21,14 @@
 	function prepare() {
 		cleanup?.();
 		const doc = frame?.contentDocument;
-		if (!doc || !doc.body) return;
+		if (!doc || !doc.body) { blocked = true; return; }
+        // Native MediaWiki can redirect to an article URL. Do not nest a
+        // second Brio SPA inside the iframe.
+        if (doc.location.pathname.startsWith('/w/')) {
+            const to = toShellPath(doc.location.href, location.origin, specialNames);
+            if (to) { void goto(to); return; }
+        }
+        blocked = false;
 		let css = doc.getElementById('brio-embed-css') as HTMLLinkElement | null;
 		if (!css) {
 			css = doc.createElement('link');
@@ -112,10 +120,13 @@
 	$effect(() => {
 		void src;
 		loaded = false;
+		blocked = false;
 	});
 </script>
 
-{#if !loaded}
+{#if blocked}
+	<p class="p-3" role="status">이 화면은 프레임 안에 표시할 수 없어요. <a class="underline" href={src} target="_blank" rel="noopener">미디어위키에서 직접 열기</a></p>
+{:else if !loaded}
 	<div class="flex flex-col gap-3" role="status" aria-label="불러오는 중">
 		<div class="kk-skeleton h-8 w-1/2"></div>
 		{#each [95, 80, 90, 60] as w}<div class="kk-skeleton h-5" style="width: {w}%"></div>{/each}

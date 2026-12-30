@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { purge } from '$lib/wiki/mw';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 		import { api, session, ui } from '$lib/session.svelte';
@@ -194,9 +195,9 @@
 			);
 			if (r.edit?.result !== 'Success') throw Object.assign(new Error('저장하지 못했어요. (' + (r.edit?.result ?? '?') + ')'), { code: r.edit?.code });
 			dirty = false;
-			// 저장 직후 90초는 서버와 엣지 캐시를 건너뛰어, 방금 쓴 글이 바로 보이게 한다.
+			// 저장 직후 90초는 캐시를 건너뛰어, 방금 쓴 글이 바로 보이게 한다.
 			document.cookie = 'brio_fresh=1; path=/; max-age=90; samesite=lax';
-			await fetch('/_/purge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title }) });
+			purge();
 			await goto(articlePath(r.edit.title ?? title), { invalidateAll: true });
 		} catch (e) {
 			saveError = errorText(e);

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { config } from './config';
 import { mwHtml, mwRead } from './mw';
 import { scrapeFooter, type FooterScrape } from '../footerHtml';
 import { parseNavbar, type NavItem } from '../navbar';
@@ -30,7 +30,9 @@ const FALLBACK: Site = { server: null, sitename: 'Wiki', mainpage: 'Main Page', 
 // 동시에 여러 곳(레이아웃, 페이지, 특수문서 판별)이 사이트 정보를 부르므로 한 번만 만들어 나눠 쓴다.
 let pending: Promise<Site> | null = null;
 export function loadSite(): Promise<Site> {
-	return (pending ??= buildSite().finally(() => (pending = null)));
+ // The public API results are cached in mwRead; don't retain a failed
+ // fallback Site or a stale assembled object after a cache purge.
+ return (pending ??= buildSite().finally(() => (pending = null)));
 }
 
 // 위키 응답 시간이 길어서(호출당 0.5초 안팎) 서로 기다릴 필요 없는 요청은 앞 단계가 끝나는 즉시 나란히 보낸다.
@@ -38,7 +40,7 @@ export function loadSite(): Promise<Site> {
 async function buildSite(): Promise<Site> {
 	try {
 		const infoP = mwRead({ action: 'query', meta: 'siteinfo', siprop: 'general|namespaces|namespacealiases|rightsinfo' }, { tag: '__site' });
-		const navP = mwRead({ action: 'query', prop: 'revisions', titles: env.NAVBAR_PAGE || 'MediaWiki:Navbar', rvprop: 'content', rvslots: 'main' }, { tag: '__site' }).catch(() => null);
+		const navP = mwRead({ action: 'query', prop: 'revisions', titles: config.navbarPage || 'MediaWiki:Navbar', rvprop: 'content', rvslots: 'main' }, { tag: '__site' }).catch(() => null);
 		const msgsP = mwRead({ action: 'query', meta: 'allmessages', ammessages: 'privacy|privacypage|aboutsite|aboutpage|disclaimers|disclaimerpage', amenableparser: '1' }, { tag: '__site' }).catch(() => null);
 		const scrapedP = infoP.then((info) => mwHtml(`/index.php?title=${encodeURIComponent(info.query.general.mainpage)}&useskin=vector-2022`)).then(scrapeFooter).catch((): FooterScrape | null => null);
 		const disclaimerP = msgsP
@@ -76,7 +78,7 @@ async function buildSite(): Promise<Site> {
 		return {
 			server: g.server ?? null,
 			sitename: g.sitename,
-			mainpage: env.MAIN_PAGE || g.mainpage,
+			mainpage: config.mainPage || g.mainpage,
 			favicon: g.favicon ?? null,
 			license: q.rightsinfo?.url ? { url: q.rightsinfo.url, text: q.rightsinfo.text } : null,
 			ns,
@@ -88,7 +90,7 @@ async function buildSite(): Promise<Site> {
 			licenseNotice: scraped?.copyright ?? null,
 			licenseIcon: scraped?.copyrightIcon ?? null,
 			poweredBy: scraped?.poweredBy ?? null,
-			rcNamespaces: env.RC_NAMESPACES || '0|4|10|12|14'
+			rcNamespaces: config.rcNamespaces || '0|4|10|12|14'
 		};
 	} catch {
 		return FALLBACK;

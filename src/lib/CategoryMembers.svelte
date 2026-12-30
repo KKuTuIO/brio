@@ -2,7 +2,7 @@
 	import { groupByInitial } from './initial';
 	import { splitTitle, type Namespaces } from './ns';
 	import { articlePath } from './wikitext';
-	import type { Members } from '../routes/w/[...title]/+page.server';
+	import type { Members } from '../routes/w/[...title]/+page';
 
 	let { members, ns }: { members: Members; ns: Namespaces } = $props();
 	const strip = (t: string) => splitTitle(t, ns).base;
