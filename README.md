@@ -34,27 +34,32 @@ wfLoadSkin( 'Vacio' );
 ```
 
 ### 프런트엔드 서버
-서버는 [Cloudflare Pages](https://www.cloudflare.com/products/pages/) 등 서버리스 클라우드로 갈음할 수 있습니다.
+Brio는 정적 SPA로 빌드되며, Node.js 상시 실행이나 Worker 스크립트가 필요하지 않습니다. MediaWiki API와 Vacio 프레임은 같은 공개 도메인의 기존 백엔드에서 직접 제공합니다. [배포 안내](docs/static-deployment.md)를 반드시 읽어 주세요.
 ```sh
 pnpm install
 cp .env.example .env
 pnpm dev
+# 배포용 정적 산출물
+pnpm build
 ```
 
 ## 환경변수 일람
 
-| 키              | 비고                                            |
-| --------------- | ----------------------------------------------- |
-| `MW_ORIGIN`     | 백엔드로 활용할 미디어위키 URI                  |
-| `SITE_ORIGIN`   | 외부에 공개될 프론트엔드 URI                    |
-| `NAVBAR_PAGE`   | 내비게이션 바 출처 (기본값: `MediaWiki:Navbar`) |
-| `MAIN_PAGE`     | 대문 경로 수정                                  |
-| `RC_NAMESPACES` | '최근 수정'에 표출할 문서 수 (default `0        | 4   | 10  | 12  | 14`) |
-| `NOINDEX`       | 검색 엔진 검색 차단 (기본값: `0`)               |
+| 키 | 비고 |
+| --- | --- |
+| BRIO_DEV_MW_ORIGIN | 개발/미리보기 프록시 대상 |
+| VITE_BRIO_MW_ORIGIN | 기존 MediaWiki 호스트(공개 URL 정규화용) |
+| VITE_BRIO_SITE_ORIGIN | 공개 프런트엔드 주소 |
+| VITE_BRIO_NAVBAR_PAGE | 내비게이션 페이지 |
+| VITE_BRIO_MAIN_PAGE | 대문 경로 |
+| VITE_BRIO_RC_NAMESPACES | 최근 변경 네임스페이스 |
+| VITE_BRIO_NOINDEX | 기본 1, 0이면 색인 허용 |
+
+모든 VITE_ 설정은 공개 빌드 변수입니다. 비밀값을 넣지 마세요. API는 언제나 동일 출처의 /api.php를 사용합니다.
 
 ## robots.txt
 
-`src/routes/robots.txt/policy.txt`를 수정한 뒤 다시 빌드하고 배포하면 `/robots.txt`에 해당 내용이 그대로 제공됩니다. 파일을 비워 두면 기존 자동 생성 규칙(`NOINDEX=1`이면 크롤링 차단, 아니면 사이트맵 포함)을 사용합니다. 이 파일은 `NOINDEX`의 페이지 메타 태그나 사이트맵 설정을 변경하지 않습니다.
+`src/routes/robots.txt/policy.txt`를 수정한 뒤 다시 빌드하고 배포하면 `/robots.txt`에 해당 내용이 그대로 제공됩니다. 파일을 비워 두면 기존 자동 생성 규칙(`VITE_BRIO_NOINDEX=1`이면 크롤링 차단, 아니면 공개 문서 허용)을 사용합니다. 이 파일은 페이지 메타 태그 설정을 변경하지 않습니다. SPA에서는 필요에 따라 MediaWiki에서 별도 정적 사이트맵을 생성해 제공하세요.
 
 Cloudflare의 관리형 `robots.txt`가 활성화되어 있으면 Cloudflare가 자체 규칙을 응답 앞에 추가할 수 있습니다.
 

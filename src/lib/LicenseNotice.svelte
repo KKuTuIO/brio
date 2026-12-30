@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Site } from './server/site';
+	import type { Site } from './wiki/site';
 	let { site }: { site: Pick<Site, 'license' | 'licenseNotice' | 'licenseIcon' | 'disclaimer'> } = $props();
 	const n = $derived(site.licenseNotice);
 	const icon = $derived(site.licenseIcon);

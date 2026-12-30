@@ -1,8 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import { GET } from './+server';
 
-const config = vi.hoisted(() => ({ policy: '', env: { NOINDEX: '1' } }));
-vi.mock('$env/dynamic/private', () => ({ env: config.env }));
+const config = vi.hoisted(() => ({ policy: '', settings: { noindex: true, siteOrigin: '' } }));
+vi.mock('$lib/wiki/config', () => ({ config: config.settings }));
 vi.mock('./policy.txt?raw', () => ({ get default() { return config.policy; } }));
 
 test('serves the custom policy verbatim or falls back to the generated rules', async () => {
@@ -14,6 +14,6 @@ test('serves the custom policy verbatim or falls back to the generated rules', a
 
 	config.policy = '\n';
 	expect(await GET(request).text()).toBe('User-agent: *\nDisallow: /\n');
-	config.env.NOINDEX = '0';
-	expect(await GET(request).text()).toContain('Sitemap: https://wiki.example/sitemap.xml\n');
+	config.settings.noindex = false;
+	expect(await GET(request).text()).toContain('Allow: /w/\n');
 });

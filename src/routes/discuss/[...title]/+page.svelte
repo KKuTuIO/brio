@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { purge } from '$lib/wiki/mw';
 	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api, session, ui } from '$lib/session.svelte';
@@ -17,7 +18,7 @@
 		try {
 			const t = await api({ action: 'query', meta: 'tokens', type: 'csrf' });
 			await api({ action: 'edit', title: data.talkTitle, section: 'new', sectiontitle: topic, text, token: t.query.tokens.csrftoken }, true);
-			await fetch('/_/purge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: data.talkTitle }) });
+			purge();
 			topic = text = '';
 			await invalidateAll();
 		} catch (err) {

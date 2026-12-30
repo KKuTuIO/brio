@@ -3,7 +3,7 @@ import { mwRead } from './mw';
 import { localMedia, type FileInfo } from '../files';
 
 export async function loadFile(title: string, server: string | null): Promise<FileInfo | null> {
-	const hosts = [new URL(config.mwOrigin || location.origin).host, ...(server ? [new URL(server).host] : [])];
+	const hosts = [...new Set([location.host, ...[config.mwOrigin, server].flatMap((s) => { try { return s ? [new URL(s, location.origin).host] : []; } catch { return []; } })])];
 	const [info, usage] = await Promise.all([
 		mwRead({ action: 'query', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime|user|timestamp|comment', iilimit: '10', iiurlwidth: '1280' }, { tag: title }).catch(() => null),
 		mwRead({ action: 'query', list: 'imageusage', iutitle: title, iulimit: '30' }, { tag: title }).catch(() => null)

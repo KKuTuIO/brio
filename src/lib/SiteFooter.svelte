@@ -1,6 +1,6 @@
 <script lang="ts">
 	import FooterSocial from './FooterSocial.svelte';
-	import type { Site } from './server/site';
+	import type { Site } from './wiki/site';
 
 	let { site, wide }: { site: Pick<Site, 'sitename' | 'footer' | 'poweredBy'>; wide: boolean } = $props();
 	let open = $state(false);

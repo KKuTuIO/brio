@@ -1,7 +1,10 @@
-import adapter from '@sveltejs/adapter-cloudflare';
+import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 export default {
-	kit: { adapter: adapter() },
-	preprocess: vitePreprocess()
+ kit: {
+  adapter: adapter({ fallback: 'index.html' }),
+  prerender: { entries: ['/robots.txt'] }
+ },
+ preprocess: vitePreprocess()
 };

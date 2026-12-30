@@ -1,9 +1,10 @@
 import type { LayoutLoad } from './$types';
 import { config } from '$lib/wiki/config';
 
-export const ssr = false;
 import { mwRead } from '$lib/wiki/mw';
 import { loadSite } from '$lib/wiki/site';
+
+export const ssr = false;
 
 export const load: LayoutLoad = async ({ url }) => {
 	const fresh = document.cookie.split(';').some((part) => part.trim() === 'brio_fresh=1');
