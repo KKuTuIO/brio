@@ -41,7 +41,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 			pathname = '/index.php';
 		}
 	}
-	if (PASS.test(pathname)) {
+	// 특수 문서(올리기 등)의 폼은 문서 주소(/w/…)로 POST한다. 이 요청은 화면을 그리지 않고 위키로 넘긴다.
+	if (PASS.test(pathname) || (event.request.method === 'POST' && pathname.startsWith('/w/'))) {
 		const dest = event.request.headers.get('sec-fetch-dest');
 		const inFrame = dest === 'iframe' && event.request.headers.get('sec-fetch-site') === 'same-origin';
 		const skinned = event.url.searchParams.get('useskin') === SKIN;

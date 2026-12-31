@@ -63,7 +63,7 @@
 					e.preventDefault();
 					goto(to);
 				}
-			} else if (action.pathname === '/index.php' && !action.searchParams.has('useskin')) {
+			} else if ((action.pathname === '/index.php' || action.pathname.startsWith('/w/')) && !action.searchParams.has('useskin')) {
 				action.searchParams.set('useskin', SKIN);
 				form.action = action.pathname + action.search;
 			}
